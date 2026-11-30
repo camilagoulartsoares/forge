@@ -7,6 +7,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from unittest.mock import MagicMock, patch
 
@@ -32,7 +33,31 @@ def alive(pid):
         return False
 
 
+def wait_until_stopped(pid, timeout=1):
+    deadline = time.monotonic() + timeout
+    while alive(pid):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            return False
+        time.sleep(min(0.01, remaining))
+    return True
+
+
 class ProcessTimeoutTests(unittest.TestCase):
+    def test_exit_wait_rechecks_process_after_scheduler_delay(self):
+        with patch("test_processes.alive", side_effect=[True, False]), \
+                patch("test_processes.time.monotonic", return_value=0), \
+                patch("test_processes.time.sleep") as sleep:
+            self.assertTrue(wait_until_stopped(123))
+        sleep.assert_called_once_with(0.01)
+
+    def test_exit_wait_still_fails_when_process_survives_deadline(self):
+        with patch("test_processes.alive", return_value=True), \
+                patch("test_processes.time.monotonic", side_effect=[0, 1]), \
+                patch("test_processes.time.sleep") as sleep:
+            self.assertFalse(wait_until_stopped(123))
+        sleep.assert_not_called()
+
     def test_process_disappearing_before_stat_read_is_not_alive(self):
         state = MagicMock()
         state.exists.return_value = True
@@ -53,7 +78,7 @@ class ProcessTimeoutTests(unittest.TestCase):
                     run_with_timeout([sys.executable, "-c", code, str(pidfile)], cwd=directory, timeout=3)
                 self.assertTrue(pidfile.exists(), "Child did not start before deadline")
                 pid = int(pidfile.read_text())
-                self.assertFalse(alive(pid), "Grandchild survived timeout")
+                self.assertTrue(wait_until_stopped(pid), "Grandchild survived timeout")
             finally:
                 if pidfile.exists():
                     pid = int(pidfile.read_text())
