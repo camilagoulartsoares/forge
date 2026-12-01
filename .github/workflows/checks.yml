@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   checks:
-    name: ${{ matrix.os }} / Node ${{ matrix.node }}
+    name: ${{ matrix.os }} / Python ${{ matrix.python }} / PHP ${{ matrix.php }} / Node ${{ matrix.node }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     strategy:
@@ -24,8 +24,12 @@ jobs:
         include:
           - os: ubuntu-24.04
             node: '18.13.0'
+            python: '3.10'
+            php: '7.4'
           - os: windows-2022
             node: '24'
+            python: '3.11'
+            php: '8.3'
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -34,7 +38,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
-          python-version: '3.11'
+          python-version: ${{ matrix.python }}
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
@@ -43,7 +47,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
-          php-version: '8.3'
+          php-version: ${{ matrix.php }}
           coverage: none
           tools: none
       - name: Run repository checks

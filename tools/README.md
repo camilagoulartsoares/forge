@@ -32,8 +32,10 @@ e números não padronizados como NaN, que podem causar diferenças entre runtim
 
 O workflow [Repository checks](../.github/workflows/checks.yml) executa a suíte
 completa em pushes e pull requests para `main`. A matriz cobre Ubuntu 24.04 com
-Node.js 18.13.0 (mínimo suportado) e Windows Server 2022 com Node.js 24; ambos
-usam Python 3.11 e PHP 8.3 de 64 bits. Isso não valida todas as combinações de
+Node.js 18.13.0, Python 3.10 e PHP 7.4 (mínimos suportados); o job Windows
+Server 2022 usa Node.js 24, Python 3.11 e PHP 8.3. Ambos usam PHP de 64 bits.
+Assim, mudanças não podem exigir silenciosamente uma versão acima do mínimo
+documentado. Isso não valida todas as combinações de
 versões aceitas pelo executor. Cada comando tem prazo de 60 segundos e cada
 job tem limite de 10 minutos. Os testes continuam sem banco ou dependências
 do projeto; a preparação dos runtimes pelo GitHub Actions usa a rede.
