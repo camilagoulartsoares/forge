@@ -1,7 +1,8 @@
 # Validação de formulário
 
 A [função de validação](validar-titulo.mjs) é JavaScript puro, reutilizável
-em um formulário Vue. Não requer instalar Vue. Na raiz, com Node.js 18 ou superior:
+em um formulário Vue. Não requer instalar Vue. Na raiz, com Node.js 18.13 ou superior,
+conforme os [pré-requisitos do verificador](../../tools/README.md):
 
 ```sh
 node --test 03-vue/formularios/validar-titulo.test.mjs

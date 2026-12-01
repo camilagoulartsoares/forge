@@ -13,7 +13,10 @@ render de componentes e atualizações aplicadas à tarefa errada.
 node --test 03-vue/consumo-api/buscar-tarefas.test.mjs
 ```
 
-Execute da raiz. Os testes injetam a função de requisição e não acessam a rede.
+Execute da raiz com Node.js 18.13 ou superior para os testes, conforme os
+[pré-requisitos do verificador](../../tools/README.md). A versão mínima de `fetch`
+não garante a disponibilidade das APIs de mocks utilizadas nas suítes.
+Os testes injetam a função de requisição e não acessam a rede.
 Cobrem sucesso, vazio, HTTP 503, rede indisponível, JSON inválido e formato inesperado.
 O chamador deve capturar a falha, encerrar o estado de carregamento em `finally`
 e permitir nova tentativa. Uma falha não deve ser apresentada como lista vazia.

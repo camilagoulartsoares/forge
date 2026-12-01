@@ -8,7 +8,8 @@ ou `concluidas`. O contrato pressupõe itens previamente validados.
 node --test 03-vue/fundamentos/filtrar-tarefas.test.mjs
 ```
 
-Execute da raiz com Node.js 18 ou superior. O filtro produz um array novo,
+Execute da raiz com Node.js 18.13 ou superior, conforme os
+[pré-requisitos do verificador](../../tools/README.md). O filtro produz um array novo,
 mantém a ordem e compartilha os objetos originais; não faz cópia profunda.
 Em Vue, pode ser chamado em um valor computado, mantendo a lista original
 como fonte de dados. Os testes congelam a entrada para detectar mutações acidentais.
