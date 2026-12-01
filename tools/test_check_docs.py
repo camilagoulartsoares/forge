@@ -56,6 +56,15 @@ class CheckDocsTests(unittest.TestCase):
         (self.root / "my notes.md").touch()
         self.assertEqual([], self.check("[notes](my%20notes.md#topic)"))
 
+    def test_invalid_external_ports_are_reported_without_network_access(self):
+        for target in ['https://example.invalid:abc/path', 'https://example.invalid:65536',
+                       'https://[::1]:-1/path']:
+            with self.subTest(target=target):
+                errors = self.check(f'[web]({target})')
+                self.assertEqual(1, len(errors))
+                self.assertIn(':1: invalid link:', errors[0])
+        self.assertEqual([], self.check('[web](https://example.invalid:443/path)'))
+
     def test_leading_spaces_inside_angle_destinations_are_part_of_the_path(self):
         (self.root / ' note.md').touch()
         self.assertEqual([], self.check('[leading](< note.md>)'))
