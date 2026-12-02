@@ -195,6 +195,15 @@ class CheckDocsTests(unittest.TestCase):
     def test_link_outside_repository(self):
         self.assertIn("outside repository", self.check("[outside](../outside.md)")[0])
 
+    def test_encoded_absolute_paths_are_rejected_before_filesystem_resolution(self):
+        for target in ['%2F%2Fexample.invalid/share/note.md', '%2Foutside.md',
+                       'C%3A/note.md', 'C%3Anote.md']:
+            with self.subTest(target=target), \
+                    patch.object(Path, 'resolve', side_effect=AssertionError('Must not resolve external paths')):
+                errors = self.check(f'[path]({target})')
+                self.assertEqual(1, len(errors))
+                self.assertIn('invalid local path', errors[0])
+
     def test_link_containing_an_image_checks_both_destinations(self):
         errors = self.check('[link ![alt](missing.png)](absent.md)')
         self.assertEqual(2, len(errors))

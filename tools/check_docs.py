@@ -178,6 +178,8 @@ def check_file(path: Path, root: Path, case_cache: dict | None = None) -> list[s
                     raise ValueError("Use forward slashes in Markdown paths")
                 if "\0" in decoded:
                     raise ValueError("NUL character in path")
+                if decoded.startswith('/') or re.match(r'^[A-Za-z]:', decoded):
+                    raise ValueError("Use repository-relative paths")
                 resolved = (path.parent / decoded).resolve()
             except (ValueError, OSError, RuntimeError) as error:
                 errors.append(f"{path}:{number}: invalid local path: {target}: {error}")
