@@ -65,6 +65,15 @@ class CheckDocsTests(unittest.TestCase):
                 self.assertIn(':1: invalid link:', errors[0])
         self.assertEqual([], self.check('[web](https://example.invalid:443/path)'))
 
+    def test_http_links_require_a_host_without_restricting_other_schemes(self):
+        for target in ['https://', 'http://:8080/path', 'https://?query=1']:
+            with self.subTest(target=target):
+                errors = self.check(f'[web]({target})')
+                self.assertEqual(1, len(errors))
+                self.assertIn(':1: invalid link:', errors[0])
+        self.assertEqual([], self.check('[web](https://example.invalid/path) '
+                                        '[email](mailto:study@example.invalid) [anchor](#topic)'))
+
     def test_leading_spaces_inside_angle_destinations_are_part_of_the_path(self):
         (self.root / ' note.md').touch()
         self.assertEqual([], self.check('[leading](< note.md>)'))

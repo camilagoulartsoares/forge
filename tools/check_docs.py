@@ -158,6 +158,8 @@ def check_file(path: Path, root: Path, case_cache: dict | None = None) -> list[s
                 if any(ord(char) < 32 or ord(char) == 127 for char in target):
                     raise ValueError("Control character in URL")
                 parsed = urlsplit(target.replace(" ", "%20"))
+                if parsed.scheme.lower() in ('http', 'https') and not parsed.hostname:
+                    raise ValueError("HTTP URL must include a host")
                 if parsed.netloc:
                     # urlsplit defers numeric/range validation until port is read.
                     _ = parsed.port
