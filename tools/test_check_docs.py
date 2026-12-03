@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 import io
 
-from check_docs import check_file, main, path_case_matches, without_inline_code, decode_destination
+from check_docs import check_file, main, path_case_matches, without_inline_code, decode_destination, link_destinations
 
 
 class CheckDocsTests(unittest.TestCase):
@@ -48,6 +48,10 @@ class CheckDocsTests(unittest.TestCase):
         self.assertIn('absent.md', errors[0])
         self.assertIn('absent.png', errors[1])
         self.assertEqual([], self.check('[' * 20000 + 'unclosed labels'))
+
+    def test_many_nested_links_leave_parent_labels_literal(self):
+        source = '[' * 20000 + '[x](target.md)' * 2000 + ']' * 20000 + '(absent.md)'
+        self.assertEqual(['target.md'] * 2000, list(link_destinations(source)))
 
     def test_missing_local_link_has_line_number(self):
         self.assertIn(":2: missing link", self.check("# Study\n[missing](absent.md)")[0])

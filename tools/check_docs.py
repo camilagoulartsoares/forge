@@ -18,6 +18,7 @@ def link_destinations(line):
     """Recognize balanced labels without retrying a regex at every opening bracket."""
     openings = []
     position = 0
+    last_link_end = 0
     while position < len(line):
         char = line[position]
         if char == "\\":
@@ -28,19 +29,20 @@ def link_destinations(line):
             while escape_cursor >= 0 and line[escape_cursor] == chr(92):
                 escape_cursor -= 1
             image = position > 0 and line[position - 1] == '!' and (position - 2 - escape_cursor) % 2 == 0
-            openings.append(image)
+            openings.append(None if image else position)
         elif char == ']' and openings:
-            image = openings.pop()
-            if image is None:
+            opening = openings.pop()
+            if opening is not None and opening < last_link_end:
                 position += 1
                 continue
             destination = DESTINATION.match(line, position + 1)
             if destination:
                 yield destination[1]
                 position = destination.end()
-                if not image:
-                    # An image description may contain a link; ordinary links cannot.
-                    openings[:] = [True if item is True else None for item in openings]
+                if opening is not None:
+                    # Invalidate older ordinary openings without walking the stack.
+                    # Image descriptions may contain links and remain eligible.
+                    last_link_end = position
                 continue
         position += 1
 
