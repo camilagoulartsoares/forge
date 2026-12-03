@@ -38,7 +38,7 @@ export function criarConsultaTarefas(buscar = buscarTarefas) {
     const anterior = controlador;
     controlador = undefined;
     anterior?.abort();
-    if (atual === versao) publicar({ ...estado, carregando: false });
+    if (atual === versao && estado.carregando) publicar({ ...estado, carregando: false });
   }
 
   async function recarregar(url) {

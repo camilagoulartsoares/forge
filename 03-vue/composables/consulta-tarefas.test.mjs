@@ -2,6 +2,28 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { criarConsultaTarefas } from './consulta-tarefas.mjs';
 
+test('cancelamento sem carregamento preserva snapshot e nao realimenta assinantes', async () => {
+  const consulta = criarConsultaTarefas(async () => []);
+  let notificacoes = 0;
+  consulta.assinar(estado => {
+    notificacoes += 1;
+    // Limita a reentrada para diagnosticar a regressao sem estourar a pilha.
+    if (!estado.carregando && notificacoes < 4) consulta.cancelar();
+  });
+  const inicial = consulta.estado;
+  assert.equal(notificacoes, 1);
+  consulta.cancelar();
+  assert.equal(consulta.estado, inicial);
+  assert.equal(notificacoes, 1);
+  await consulta.recarregar('A');
+  const final = consulta.estado;
+  const total = notificacoes;
+  consulta.cancelar();
+  consulta.descartar();
+  assert.equal(consulta.estado, final);
+  assert.equal(notificacoes, total);
+});
+
 test('resposta antiga nao sobrescreve dados ou carregamento atuais', async () => {
   const pendentes = new Map();
   const consulta = criarConsultaTarefas((url, _request, { signal }) => new Promise((resolve, reject) => {
