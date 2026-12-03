@@ -15,7 +15,9 @@ foreach ([[null, 1], [1, 2], [0, 0], [-1, -1], [1, 0]] as [$usuario, $dono]) {
 $tarefas = [4 => ['id' => 1, 'proprietarioId' => 1], 8 => ['id' => 2, 'proprietarioId' => 2],
     9 => ['id' => 3, 'proprietarioId' => '1'], 10 => null, 11 => ['id' => 4]];
 verificarIgual([['id' => 1, 'proprietarioId' => 1]], filtrarTarefasAutorizadas(1, $tarefas));
-verificarIgual([], filtrarTarefasAutorizadas(null, $tarefas));
+foreach ([null, 0, -1] as $usuarioInvalido) {
+    verificarIgual([], filtrarTarefasAutorizadas($usuarioInvalido, $tarefas));
+}
 verificarIgual(5, count($tarefas));
 echo 'OK: autorizacao por proprietario' . PHP_EOL;
 

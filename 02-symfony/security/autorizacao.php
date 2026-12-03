@@ -16,6 +16,9 @@ function podeAlterarTarefa(?int $usuarioAutenticado, int $proprietario): bool
 
 function filtrarTarefasAutorizadas(?int $usuarioAutenticado, array $tarefas): array
 {
+    if (!identificadorValido($usuarioAutenticado)) {
+        return [];
+    }
     return array_values(array_filter($tarefas, function ($tarefa) use ($usuarioAutenticado): bool {
         return is_array($tarefa) && isset($tarefa['proprietarioId'])
             && is_int($tarefa['proprietarioId'])
