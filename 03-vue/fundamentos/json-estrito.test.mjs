@@ -30,3 +30,12 @@ test('strings extensas com escapes nao confundem nomes nem delimitadores', () =>
   const nomeCodificado = JSON.stringify(chave);
   assert.throws(() => decodificarJson(`{${nomeCodificado}:1,${nomeCodificado}:2}`), SyntaxError);
 });
+
+test('objetos extensos validam todas as chaves e valores sem perder propriedades', () => {
+  const dados = Object.fromEntries(Array.from({ length: 10000 }, (_, indice) => [`campo${indice}`, indice]));
+  const texto = JSON.stringify(dados);
+  assert.deepEqual(decodificarJson(texto), dados);
+  for (const final of ['"final":1e999', '"\\ud800":0']) {
+    assert.throws(() => decodificarJson(texto.slice(0, -1) + ',' + final + '}'), SyntaxError);
+  }
+});

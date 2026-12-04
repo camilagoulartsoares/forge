@@ -34,7 +34,7 @@ export function decodificarJson(texto) {
         if (codigo >= 0xD800 && codigo <= 0xDFFF) throw new SyntaxError('Surrogate Unicode isolado.');
       }
     } else if (valor !== null && typeof valor === 'object') {
-      for (const [chave, filho] of Object.entries(valor)) pendentes.push(chave, filho);
+      for (const chave of Object.keys(valor)) pendentes.push(chave, valor[chave]);
     }
   }
   return resultado;
