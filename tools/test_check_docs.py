@@ -36,6 +36,20 @@ class CheckDocsTests(unittest.TestCase):
         self.assertEqual([], self.check("[new](new.md)"))
         self.assertFalse(path_case_matches(self.root / "TARGET.md", self.root))
 
+    def test_repository_root_is_resolved_once_per_document(self):
+        (self.root / 'target.md').touch()
+        original = Path.resolve
+        resolutions = []
+
+        def resolve(path, *args, **kwargs):
+            if path == self.root:
+                resolutions.append(path)
+            return original(path, *args, **kwargs)
+
+        with patch.object(Path, 'resolve', resolve):
+            self.assertEqual([], self.check('[one](target.md) [two](target.md)'))
+        self.assertEqual([self.root], resolutions)
+
     def test_escaped_closing_brackets_in_labels_do_not_hide_targets(self):
         errors = self.check(r'[label \] text](absent.md)' + '\n' + r'![alt \] text](absent.png)')
         self.assertEqual(2, len(errors))

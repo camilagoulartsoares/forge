@@ -137,6 +137,7 @@ def without_inline_code(line: str) -> str:
 def check_file(path: Path, root: Path, case_cache: dict | None = None) -> list[str]:
     errors = []
     case_cache = {} if case_cache is None else case_cache
+    resolved_root = None
     try:
         content = path.read_text(encoding="utf-8")
     except (OSError, UnicodeError) as error:
@@ -183,10 +184,12 @@ def check_file(path: Path, root: Path, case_cache: dict | None = None) -> list[s
                 if decoded.startswith('/') or re.match(r'^[A-Za-z]:', decoded):
                     raise ValueError("Use repository-relative paths")
                 resolved = (path.parent / decoded).resolve()
+                if resolved_root is None:
+                    resolved_root = root.resolve()
             except (ValueError, OSError, RuntimeError) as error:
                 errors.append(f"{path}:{number}: invalid local path: {target}: {error}")
                 continue
-            if not resolved.is_relative_to(root.resolve()):
+            if not resolved.is_relative_to(resolved_root):
                 errors.append(f"{path}:{number}: link outside repository: {target}")
             elif not resolved.exists():
                 errors.append(f"{path}:{number}: missing link: {target}")
