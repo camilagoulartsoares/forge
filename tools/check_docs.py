@@ -191,14 +191,14 @@ def check_file(path: Path, root: Path, case_cache: dict | None = None) -> list[s
                 continue
             if not resolved.is_relative_to(resolved_root):
                 errors.append(f"{path}:{number}: link outside repository: {target}")
-            elif not resolved.exists():
-                errors.append(f"{path}:{number}: missing link: {target}")
-            else:
-                try:
-                    if not path_case_matches(path.parent / decoded, root, case_cache):
-                        errors.append(f"{path}:{number}: incorrect path case: {target}")
-                except OSError as error:
-                    errors.append(f"{path}:{number}: cannot inspect local path: {target}: {error}")
+                continue
+            try:
+                if not resolved.exists():
+                    errors.append(f"{path}:{number}: missing link: {target}")
+                elif not path_case_matches(path.parent / decoded, root, case_cache):
+                    errors.append(f"{path}:{number}: incorrect path case: {target}")
+            except OSError as error:
+                errors.append(f"{path}:{number}: cannot inspect local path: {target}: {error}")
     if fence is not None:
         errors.append(f"{path}: unclosed code fence")
     return errors

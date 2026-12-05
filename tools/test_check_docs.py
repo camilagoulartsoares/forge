@@ -50,6 +50,22 @@ class CheckDocsTests(unittest.TestCase):
             self.assertEqual([], self.check('[one](target.md) [two](target.md)'))
         self.assertEqual([self.root], resolutions)
 
+    def test_uninspectable_target_does_not_hide_later_link_errors(self):
+        blocked = self.root / 'blocked.md'
+        original = Path.exists
+
+        def exists(path):
+            if path == blocked:
+                raise PermissionError('Access denied')
+            return original(path)
+
+        with patch.object(Path, 'exists', exists):
+            errors = self.check('[blocked](blocked.md)\n[missing](absent.md)')
+        self.assertEqual(2, len(errors))
+        self.assertIn(':1: cannot inspect local path:', errors[0])
+        self.assertIn('Access denied', errors[0])
+        self.assertIn(':2: missing link:', errors[1])
+
     def test_escaped_closing_brackets_in_labels_do_not_hide_targets(self):
         errors = self.check(r'[label \] text](absent.md)' + '\n' + r'![alt \] text](absent.png)')
         self.assertEqual(2, len(errors))
