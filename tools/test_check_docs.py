@@ -51,7 +51,7 @@ class CheckDocsTests(unittest.TestCase):
         self.assertEqual([self.root], resolutions)
 
     def test_uninspectable_target_does_not_hide_later_link_errors(self):
-        blocked = self.root / 'blocked.md'
+        blocked = (self.root / 'blocked.md').resolve()
         original = Path.exists
 
         def exists(path):
