@@ -83,6 +83,11 @@ class CheckDocsTests(unittest.TestCase):
         source = '[' * 20000 + '[x](target.md)' * 2000 + ']' * 20000 + '(absent.md)'
         self.assertEqual(['target.md'] * 2000, list(link_destinations(source)))
 
+    def test_unclosed_destinations_preserve_an_earlier_complete_link(self):
+        broken = '[' * 20000 + '](' * 20000
+        self.assertEqual([], list(link_destinations(broken)))
+        self.assertEqual(['target.md'], list(link_destinations('[ok](target.md)' + broken)))
+
     def test_missing_local_link_has_line_number(self):
         self.assertIn(":2: missing link", self.check("# Study\n[missing](absent.md)")[0])
 

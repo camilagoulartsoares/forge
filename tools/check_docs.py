@@ -19,7 +19,8 @@ def link_destinations(line):
     openings = []
     position = 0
     last_link_end = 0
-    while position < len(line):
+    last_closing_parenthesis = line.rfind(')')
+    while position < last_closing_parenthesis:
         char = line[position]
         if char == "\\":
             position += 2
