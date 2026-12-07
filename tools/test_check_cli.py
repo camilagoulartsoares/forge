@@ -22,6 +22,8 @@ class CheckCliTests(unittest.TestCase):
                 shutil.copyfile(SCRIPT.with_name(name), scripts / name)
             subprocess.run(['git', 'init', '-q', str(root)], check=True, capture_output=True)
             (root / '\u4f8b.mjs').write_text('export const exemplo = 1;\n', encoding='utf-8')
+            subprocess.run(['git', '-C', str(root), 'add', '-f', '--', '\u4f8b.mjs'],
+                           check=True, capture_output=True)
             result = subprocess.run([sys.executable, str(scripts / 'check.py'),
                                      '--only', 'js', '--timeout', '10'],
                                     cwd=root, capture_output=True, text=True, encoding='utf-8',
