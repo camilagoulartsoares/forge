@@ -101,6 +101,19 @@ class ProcessTimeoutTests(unittest.TestCase):
         process.kill.assert_called_once()
         self.assertEqual(2, process.wait.call_count)
 
+    def test_keyboard_interrupt_terminates_and_reaps_the_check(self):
+        process = MagicMock()
+        process.pid = 123
+        process.wait.side_effect = [KeyboardInterrupt(), 0]
+        process.poll.return_value = 0
+        target = 'processes.subprocess.run' if os.name == 'nt' else 'processes.os.killpg'
+        with patch('processes.subprocess.Popen') as popen, patch(target) as terminate:
+            popen.return_value.__enter__.return_value = process
+            with self.assertRaises(KeyboardInterrupt):
+                run_with_timeout(['check'], cwd='.', timeout=1)
+        terminate.assert_called_once()
+        self.assertEqual(2, process.wait.call_count)
+
     def test_success_preserves_exit_code(self):
         result = run_with_timeout([sys.executable, "-c", "raise SystemExit(7)"], cwd=Path(__file__).parent, timeout=3)
         self.assertEqual(7, result.returncode)
