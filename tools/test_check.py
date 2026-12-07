@@ -54,6 +54,18 @@ class CheckRunnerTests(unittest.TestCase):
         self.assertTrue(any(command[:2] == ["node", "-e"] for command in calls))
         self.assertFalse(any("--check" in command for command in calls))
 
+    def test_full_run_rejects_unsupported_runtime_before_cross_runtime_tests(self):
+        calls = []
+
+        def run(command, **kwargs):
+            calls.append(command)
+            if command[:2] == ['node', '-e']:
+                return subprocess.CompletedProcess(command, 2)
+            return subprocess.CompletedProcess(command, 0, stdout=b'source.mjs\0')
+
+        self.assertEqual(2, self.invoke(run))
+        self.assertFalse(any('unittest' in command for command in calls))
+
     def test_missing_runtime_is_not_success(self):
         def run(command, **kwargs):
             return subprocess.CompletedProcess(command, 0, stdout=b"sample.php\0")
