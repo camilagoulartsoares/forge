@@ -63,3 +63,12 @@ $corpoUnicodeGrande = json_encode(['titulo' => 'Valida', 'extra' => str_repeat("
 verificarIgual(true, strlen($corpoUnicodeGrande) > 16384);
 verificarIgual(413, Forge\Http\criarTarefaHttp($corpoUnicodeGrande, 'application/json', $criar)['status']);
 verificarIgual($chamadasAntesDoCorpoGrande, count($chamadas));
+
+$chamadasAntesDaCodificacao = count($chamadas);
+foreach (["{\"titulo\":\"\xff\"}", '{"titulo":"\ud800"}',
+    '{"titulo":"Valida","extra":"\udfff"}'] as $corpoMalCodificado) {
+    $erroCodificacao = Forge\Http\criarTarefaHttp($corpoMalCodificado, 'application/json', $criar);
+    verificarIgual(400, $erroCodificacao['status']);
+    verificarIgual(['erro' => 'json_invalido'], $erroCodificacao['corpo']);
+}
+verificarIgual($chamadasAntesDaCodificacao, count($chamadas));
