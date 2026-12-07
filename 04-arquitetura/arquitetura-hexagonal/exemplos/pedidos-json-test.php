@@ -35,6 +35,13 @@ try {
         '[' . substr($antes, 1, -1) . ',' . substr($antes, 1, -1) . ']'] as $corrompido) {
         file_put_contents($arquivo, $corrompido);
         verificarExcecao(Throwable::class, function () use ($a) {
+            $a->buscar('ausente');
+        });
+        verificarExcecao(Throwable::class, function () use ($a) {
+            $a->existe('ausente');
+        });
+        verificarIgual($corrompido, file_get_contents($arquivo));
+        verificarExcecao(Throwable::class, function () use ($a) {
             $a->salvar(new Pedido('3', [['codigo' => 'Novo', 'quantidade' => 1]]));
         });
         verificarIgual($corrompido, file_get_contents($arquivo));
