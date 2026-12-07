@@ -29,10 +29,7 @@ export function decodificarJson(texto) {
     const valor = pendentes.pop();
     if (typeof valor === 'number' && !Number.isFinite(valor)) throw new SyntaxError('Numero fora do intervalo finito.');
     if (typeof valor === 'string') {
-      for (const caractere of valor) {
-        const codigo = caractere.codePointAt(0);
-        if (codigo >= 0xD800 && codigo <= 0xDFFF) throw new SyntaxError('Surrogate Unicode isolado.');
-      }
+      if (/[\uD800-\uDFFF]/u.test(valor)) throw new SyntaxError('Surrogate Unicode isolado.');
     } else if (valor !== null && typeof valor === 'object') {
       for (const chave of Object.keys(valor)) pendentes.push(chave, valor[chave]);
     }
