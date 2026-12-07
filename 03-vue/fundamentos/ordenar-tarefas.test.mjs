@@ -16,6 +16,15 @@ test('ordena por data UTC e desempata pelo identificador', () => {
   assert.deepEqual(ordenarTarefas(tarefas, 'data').map((t) => t.id), [1, 3, 2]);
 });
 
+test('aceita epoch e datas anteriores sem confundir timestamp zero com ausencia', () => {
+  const historicas = Object.freeze([
+    Object.freeze({ id: 8, criadaEm: '1970-01-01T00:00:00.000Z' }),
+    Object.freeze({ id: 4, criadaEm: '1970-01-01T00:00:00.001Z' }),
+    Object.freeze({ id: 2, criadaEm: '1969-12-31T23:59:59.999Z' }),
+  ]);
+  assert.deepEqual(ordenarTarefas(historicas, 'data').map(t => t.id), [2, 8, 4]);
+});
+
 test('preserva a origem e aceita vazio ou um item', () => {
   assert.deepEqual(ordenarTarefas([]), []);
   assert.deepEqual(ordenarTarefas([tarefas[0]]), [tarefas[0]]);
