@@ -108,4 +108,17 @@ foreach ([1, 7, 13, 0, 200, 5, -3, 10] as $quantidade) {
 $b->transferirPara($a, $b->saldo());
 verificarIgual(150, $a->saldo());
 verificarIgual(0, $b->saldo());
+$origemLimite = new Estoque();
+$destinoLimite = new Estoque();
+$origemLimite->adicionar(3);
+$destinoLimite->adicionar(PHP_INT_MAX - 2);
+$origemLimite->transferirPara($destinoLimite, 2);
+verificarIgual(1, $origemLimite->saldo());
+verificarIgual(PHP_INT_MAX, $destinoLimite->saldo());
+verificarExcecao(OverflowException::class, function () use ($origemLimite, $destinoLimite): void {
+    $origemLimite->transferirPara($destinoLimite, 1);
+});
+verificarIgual(1, $origemLimite->saldo());
+verificarIgual(PHP_INT_MAX, $destinoLimite->saldo());
+
 echo 'OK: estoque' . PHP_EOL;
