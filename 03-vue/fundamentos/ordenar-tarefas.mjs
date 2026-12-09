@@ -4,7 +4,7 @@ const porTitulo = new Intl.Collator('pt-BR', { sensitivity: 'base' });
 
 const criterios = {
   titulo: (a, b) => porTitulo.compare(a.titulo, b.titulo),
-  data: (a, b) => (a.criadaEm < b.criadaEm ? -1 : Number(a.criadaEm > b.criadaEm)),
+  data: (a, b) => (a.criadaEm < b.criadaEm ? -1 : a.criadaEm > b.criadaEm ? 1 : 0),
 };
 
 export function ordenarTarefas(tarefas, criterio = 'titulo', direcao = 'asc') {
