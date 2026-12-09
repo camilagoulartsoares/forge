@@ -6,6 +6,7 @@ namespace Forge\Http;
 
 require_once __DIR__ . '/../api/resposta-erro.php';
 require_once __DIR__ . '/../routes/ler-identificador.php';
+require_once __DIR__ . '/../api/identificador.php';
 
 function concluirTarefaHttp(string $segmento, ?int $usuario, \Forge\Aplicacao\ConcluirTarefa $servico): array
 {
