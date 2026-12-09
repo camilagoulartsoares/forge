@@ -6,6 +6,7 @@ namespace Forge\Http;
 
 require_once __DIR__ . '/../controllers/ler-criacao-tarefa.php';
 require_once __DIR__ . '/../services/concluir-tarefa.php';
+require_once __DIR__ . '/identificador.php';
 
 // Descreve a resposta; o framework e responsavel por emiti-la.
 function respostaErro(\Throwable $erro): array
