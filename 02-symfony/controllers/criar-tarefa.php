@@ -6,6 +6,7 @@ namespace Forge\Http;
 
 require_once __DIR__ . '/ler-criacao-tarefa.php';
 require_once __DIR__ . '/../api/resposta-erro.php';
+require_once __DIR__ . '/../api/identificador.php';
 
 function criarTarefaHttp(string $corpo, string $tipo, callable $criar): array
 {
