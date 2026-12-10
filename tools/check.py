@@ -14,12 +14,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def positive_timeout(raw):
+    message = "timeout must be positive and at most 4294967 seconds"
     try:
         value = float(raw)
     except ValueError:
-        raise argparse.ArgumentTypeError("timeout must be positive and at most 4294967 seconds") from None
+        raise argparse.ArgumentTypeError(message) from None
     if not math.isfinite(value) or value <= 0 or value > 4294967:
-        raise argparse.ArgumentTypeError("timeout must be positive and at most 4294967 seconds")
+        raise argparse.ArgumentTypeError(message)
     return value
 
 
