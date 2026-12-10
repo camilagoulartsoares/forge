@@ -12,6 +12,6 @@ export function filtrarTarefas(tarefas, estado = 'todas') {
     }
   }
 
-  return tarefas.filter((tarefa) => estado === 'todas'
-    || tarefa.concluida === (estado === 'concluidas'));
+  if (estado === 'todas') return tarefas.slice();
+  return tarefas.filter((tarefa) => tarefa.concluida === (estado === 'concluidas'));
 }
