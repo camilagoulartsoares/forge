@@ -8,7 +8,7 @@ require_once __DIR__ . '/../api/identificador.php';
 
 function lerIdentificador(string $valor): int
 {
-    $limite = PHP_INT_SIZE >= 8 ? '9007199254740991' : (string) PHP_INT_MAX;
+    $limite = (string) min(\Forge\Identidade\IDENTIFICADOR_MAXIMO, PHP_INT_MAX);
     if (strlen($valor) > strlen($limite)
         || !preg_match('/\A[1-9][0-9]*\z/D', $valor)
         || (strlen($valor) === strlen($limite) && strcmp($valor, $limite) > 0)) {
