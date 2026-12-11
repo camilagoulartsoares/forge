@@ -31,12 +31,14 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     selected = args.only
     try:
-        result = subprocess.run(
-            ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
-            cwd=ROOT, capture_output=True, check=True, timeout=args.timeout,
-        )
-        files = sorted({name for name in result.stdout.decode("utf-8").split("\0")
-                        if name and (ROOT / name).is_file()})
+        files = []
+        if selected != 'docs':
+            result = subprocess.run(
+                ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+                cwd=ROOT, capture_output=True, check=True, timeout=args.timeout,
+            )
+            files = sorted({name for name in result.stdout.decode("utf-8").split("\0")
+                            if name and (ROOT / name).is_file()})
         php_files = ["./" + name for name in files if name.endswith(".php")] if selected in (None, "php") else []
         js_files = ["./" + name for name in files if name.endswith(".mjs")] if selected in (None, "js") else []
         js_tests = [name for name in js_files if name.endswith(".test.mjs")]

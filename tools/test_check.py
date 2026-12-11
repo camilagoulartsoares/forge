@@ -27,7 +27,7 @@ class CheckRunnerTests(unittest.TestCase):
             return subprocess.CompletedProcess(command, 7)
 
         self.assertEqual(7, self.invoke(run, argv=["--only", "docs"]))
-        self.assertEqual(2, len(calls))
+        self.assertEqual(1, len(calls))
 
     def test_removed_tracked_files_are_not_sent_to_linters(self):
         calls = []
@@ -99,8 +99,8 @@ class CheckRunnerTests(unittest.TestCase):
             return subprocess.CompletedProcess(command, 0, stdout=b"sample.php\0sample.test.mjs\0")
 
         self.assertEqual(0, self.invoke(run, which=lambda name: None, argv=["--only", "docs"]))
-        self.assertEqual(2, len(calls))
-        self.assertEqual("tools/check_docs.py", calls[1][1])
+        self.assertEqual(1, len(calls))
+        self.assertEqual("tools/check_docs.py", calls[0][1])
 
     def test_javascript_without_test_file_still_gets_syntax_checked(self):
         calls = []
@@ -155,7 +155,7 @@ class CheckRunnerTests(unittest.TestCase):
             raise subprocess.TimeoutExpired(command, 0.1)
 
         self.assertEqual(124, self.invoke(run, argv=["--only", "docs", "--timeout", "0.1"]))
-        self.assertEqual(2, len(calls))
+        self.assertEqual(1, len(calls))
 
     def test_timeout_must_be_positive_and_finite(self):
         for value in ["0", "-1", "nan", "inf", "wrong", "1e300", "4294968"]:
@@ -192,7 +192,7 @@ class CheckRunnerTests(unittest.TestCase):
             raise KeyboardInterrupt
 
         self.assertEqual(130, self.invoke(run, argv=["--only", "docs"]))
-        self.assertEqual(2, len(calls))
+        self.assertEqual(1, len(calls))
 
 
 if __name__ == "__main__":
