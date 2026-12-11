@@ -28,7 +28,7 @@ def alive(pid):
     try:
         os.kill(pid, 0)
         state = Path(f"/proc/{pid}/stat")
-        return not (state.exists() and state.read_text().split()[2] == "Z")
+        return not (state.exists() and state.read_text().rpartition(")")[2].split()[0] == "Z")
     except (ProcessLookupError, FileNotFoundError):
         return False
 
@@ -57,6 +57,15 @@ class ProcessTimeoutTests(unittest.TestCase):
                 patch("test_processes.time.sleep") as sleep:
             self.assertFalse(wait_until_stopped(123))
         sleep.assert_not_called()
+
+    def test_process_name_with_spaces_and_parentheses_keeps_the_state_field(self):
+        state = MagicMock()
+        state.exists.return_value = True
+        state.read_text.return_value = "123 (worker ) pool) Z 1 123 123"
+        with patch("test_processes.Path", return_value=state), \
+                patch("test_processes.os.name", "posix"), \
+                patch("test_processes.os.kill"):
+            self.assertFalse(alive(123))
 
     def test_process_disappearing_before_stat_read_is_not_alive(self):
         state = MagicMock()
