@@ -13,12 +13,13 @@ export function decodificarJson(texto) {
     } else if (caractere === '"') {
       const inicio = posicao++;
       while (texto[posicao] !== '"') posicao += texto[posicao] === '\\' ? 2 : 1;
+      const chaves = pilha[pilha.length - 1];
+      if (!chaves) continue;
       let proximo = posicao + 1;
       while (proximo < texto.length && ' \t\r\n'.includes(texto[proximo])) proximo += 1;
       if (texto[proximo] === ':') {
         const chave = JSON.parse(texto.slice(inicio, posicao + 1));
         if (chave.startsWith('\0')) throw new SyntaxError('Chave JSON iniciada por NUL.');
-        const chaves = pilha[pilha.length - 1];
         if (chaves.has(chave)) throw new SyntaxError('Chave JSON duplicada.');
         chaves.add(chave);
       }
