@@ -281,3 +281,20 @@ test('snapshot copia os indices sem executar map fornecido pela fonte', async ()
   assert.deepEqual(consulta.estado.dados, [tarefa]);
   assert.ok(Object.isFrozen(consulta.estado.dados[0]));
 });
+
+test('diagnostica rejeicao de thenable com acesso unico a then', async (t) => {
+  const erro = new Error('Falha do thenable');
+  const erros = [];
+  let leituras = 0;
+  t.mock.method(console, 'error', (_mensagem, causa) => erros.push(causa));
+  const consulta = criarConsultaTarefas();
+  consulta.assinar(() => ({
+    get then() {
+      if (++leituras > 1) return undefined;
+      return (_resolver, rejeitar) => rejeitar(erro);
+    },
+  }));
+  await new Promise(setImmediate);
+  assert.equal(leituras, 1);
+  assert.deepEqual(erros, [erro]);
+});

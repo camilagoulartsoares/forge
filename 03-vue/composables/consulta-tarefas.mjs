@@ -16,7 +16,7 @@ export function criarConsultaTarefas(buscar = buscarTarefas) {
   function notificar(ouvinte, snapshot = estado) {
     try {
       const resultado = ouvinte(snapshot);
-      if (resultado && typeof resultado.then === 'function') {
+      if (resultado !== null && (typeof resultado === 'object' || typeof resultado === 'function')) {
         Promise.resolve(resultado).catch(relatarErro);
       }
     } catch (erro) {
