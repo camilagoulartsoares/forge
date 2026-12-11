@@ -4,6 +4,9 @@ import { identificadorValido } from './identificador.mjs';
 export function removerTarefa(tarefas, id) {
   validarTarefas(tarefas);
   if (!identificadorValido(id)) throw new TypeError('Identificador invalido.');
-  if (!tarefas.some(tarefa => tarefa.id === id)) throw new RangeError('Tarefa nao encontrada.');
-  return tarefas.filter(tarefa => tarefa.id !== id);
+  const indice = tarefas.findIndex(tarefa => tarefa.id === id);
+  if (indice < 0) throw new RangeError('Tarefa nao encontrada.');
+  const restantes = tarefas.slice();
+  restantes.splice(indice, 1);
+  return restantes;
 }
