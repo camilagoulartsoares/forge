@@ -10,7 +10,10 @@ namespace Forge\Pedidos {
     }
     function flock($recurso, int $modo): bool
     {
-        if (($GLOBALS['falhaLock'] ?? '') === 'adquirir' && $modo !== LOCK_UN) return false;
+        if (($GLOBALS['falhaLock'] ?? '') === 'adquirir') {
+            if ($modo === LOCK_UN) throw new \LogicException('Lock nao foi adquirido.');
+            return false;
+        }
         return \flock($recurso, $modo);
     }
     function fclose($recurso): bool

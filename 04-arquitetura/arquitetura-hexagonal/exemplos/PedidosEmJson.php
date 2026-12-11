@@ -83,7 +83,6 @@ final class PedidosEmJson implements ArmazenamentoPedidos
             if (!flock($lock, $modo)) throw new \RuntimeException('Falha ao adquirir lock.');
             return $operacao();
         } finally {
-            flock($lock, LOCK_UN);
             fclose($lock);
         }
     }
