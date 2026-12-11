@@ -88,6 +88,11 @@ class CheckDocsTests(unittest.TestCase):
         self.assertEqual([], list(link_destinations(broken)))
         self.assertEqual(['target.md'], list(link_destinations('[ok](target.md)' + broken)))
 
+    def test_angle_destination_handles_escaped_delimiters(self):
+        self.assertEqual([r'<foo\>bar.md>'], list(link_destinations(r'[x](<foo\>bar.md>)')))
+        self.assertEqual([], list(link_destinations('[x](<foo<bar.md>)')))
+        self.assertEqual(['foo>'], list(link_destinations('[x](foo>)')))
+
     def test_missing_local_link_has_line_number(self):
         self.assertIn(":2: missing link", self.check("# Study\n[missing](absent.md)")[0])
 

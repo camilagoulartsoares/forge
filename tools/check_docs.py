@@ -10,7 +10,7 @@ import sys
 from urllib.parse import unquote, urlsplit
 
 
-DESTINATION = re.compile(r"""\((<[^>\n]+>|[^\s)]+)(?:\s+(?:"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'))?\)""")
+DESTINATION = re.compile(r"""\((<(?:\\[<>\\]|\\(?![<>\\])|[^<>\\\n])*>|[^<\s)][^\s)]*)(?:\s+(?:"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'))?\)""")
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 
 
@@ -157,7 +157,7 @@ def check_file(path: Path, root: Path, case_cache: dict | None = None) -> list[s
             continue
         line, in_comment = visible_inline(line, in_comment, code_gap=" ")
         for destination in link_destinations(line):
-            target = decode_destination(destination.strip("<>"))
+            target = decode_destination(destination[1:-1] if destination.startswith("<") else destination)
             try:
                 if any(ord(char) < 32 or ord(char) == 127 for char in target):
                     raise ValueError("Control character in URL")
