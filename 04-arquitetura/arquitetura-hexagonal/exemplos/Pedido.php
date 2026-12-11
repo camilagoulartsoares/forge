@@ -14,7 +14,7 @@ final class Pedido
 
     public function __construct(string $id, array $itens)
     {
-        if (preg_match('//u', $id) !== 1 || $itens === [] || array_keys($itens) !== range(0, count($itens) - 1)) {
+        if (preg_match('//u', $id) !== 1 || $itens === []) {
             throw new InvalidArgumentException('Pedido exige identificador e itens.');
         }
         $id = trim($id);
@@ -23,7 +23,10 @@ final class Pedido
         }
 
         $normalizados = [];
-        foreach ($itens as $item) {
+        foreach ($itens as $indice => $item) {
+            if ($indice !== count($normalizados)) {
+                throw new InvalidArgumentException('Pedido exige identificador e itens.');
+            }
             if (!is_array($item) || !isset($item['codigo'], $item['quantidade'])
                 || !is_string($item['codigo']) || preg_match('//u', $item['codigo']) !== 1) {
                 throw new InvalidArgumentException('Item invalido.');
