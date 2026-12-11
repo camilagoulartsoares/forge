@@ -110,6 +110,21 @@ class ProcessTimeoutTests(unittest.TestCase):
         process.kill.assert_called_once()
         self.assertEqual(2, process.wait.call_count)
 
+    @unittest.skipUnless(os.name == "nt", "Windows taskkill required")
+    def test_taskkill_timeout_does_not_replace_the_check_deadline(self):
+        process = MagicMock()
+        process.pid = 123
+        deadline = subprocess.TimeoutExpired(["check"], 1)
+        process.wait.side_effect = [deadline, 0]
+        process.poll.return_value = None
+        with patch("processes.subprocess.Popen") as popen, \
+                patch("processes.subprocess.run", side_effect=subprocess.TimeoutExpired(["taskkill"], 5)):
+            popen.return_value.__enter__.return_value = process
+            with self.assertRaises(subprocess.TimeoutExpired) as error:
+                run_with_timeout(["check"], cwd=".", timeout=1)
+        self.assertIs(deadline, error.exception)
+        process.kill.assert_called_once()
+
     def test_keyboard_interrupt_terminates_and_reaps_the_check(self):
         process = MagicMock()
         process.pid = 123

@@ -18,8 +18,11 @@ def run_with_timeout(command, *, cwd, timeout):
         except (subprocess.TimeoutExpired, KeyboardInterrupt):
             try:
                 if os.name == "nt":
-                    subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"],
-                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5)
+                    try:
+                        subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"],
+                                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5)
+                    except subprocess.TimeoutExpired:
+                        pass  # The finally block still reaps the leader.
                 else:
                     try:
                         os.killpg(process.pid, signal.SIGKILL)
