@@ -14,6 +14,7 @@ def unique_keys(pairs):
             raise ValueError("JSON key starts with NUL")
         if key in result:
             raise ValueError(f"duplicate key: {ascii(key)}")
+        validate_unicode(key)
         result[key] = value
     return result
 
@@ -34,6 +35,11 @@ def finite_integer(value):
     return int(value)
 
 
+def validate_unicode(value):
+    if any(0xD800 <= ord(char) <= 0xDFFF for char in value):
+        raise ValueError(f"unpaired Unicode surrogate: {ascii(value)}")
+
+
 def validate(path):
     result = json.loads(Path(path).read_text(encoding="utf-8"),
                         object_pairs_hook=unique_keys, parse_constant=reject_constant, parse_float=finite_float, parse_int=finite_integer)
@@ -42,10 +48,9 @@ def validate(path):
         value, depth = pending.pop()
         if isinstance(value, (dict, list)) and depth >= 511:
             raise ValueError("JSON exceeds nesting limit")
-        if isinstance(value, str) and any(0xD800 <= ord(char) <= 0xDFFF for char in value):
-            raise ValueError(f"unpaired Unicode surrogate: {ascii(value)}")
+        if isinstance(value, str):
+            validate_unicode(value)
         if isinstance(value, dict):
-            pending.extend((item, depth + 1) for item in value.keys())
             pending.extend((item, depth + 1) for item in value.values())
         elif isinstance(value, list):
             pending.extend((item, depth + 1) for item in value)
