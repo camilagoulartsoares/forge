@@ -99,6 +99,13 @@ class CheckDocsTests(unittest.TestCase):
         self.assertEqual(1, len(errors))
         self.assertIn('bad).md', errors[0])
 
+    def test_percent_encoded_controls_are_nonportable_local_paths(self):
+        for escape in ['%00', '%09', '%0A', '%1F', '%7F']:
+            with self.subTest(escape=escape):
+                errors = self.check(f'[x](guide{escape}.md)')
+                self.assertEqual(1, len(errors))
+                self.assertIn('Control character in path', errors[0])
+
     def test_missing_local_link_has_line_number(self):
         self.assertIn(":2: missing link", self.check("# Study\n[missing](absent.md)")[0])
 
