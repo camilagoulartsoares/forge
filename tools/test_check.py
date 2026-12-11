@@ -102,6 +102,17 @@ class CheckRunnerTests(unittest.TestCase):
         self.assertEqual(1, len(calls))
         self.assertEqual("tools/check_docs.py", calls[0][1])
 
+    def test_external_test_path_is_rejected_before_starting_a_runtime(self):
+        calls = []
+
+        def run(command, **kwargs):
+            calls.append(command)
+            return subprocess.CompletedProcess(command, 0, stdout=b"sample-test.php\0")
+
+        with patch("check.Path.resolve", return_value=check.ROOT.parent / "sample-test.php"):
+            self.assertEqual(2, self.invoke(run, argv=["--only", "php"]))
+        self.assertEqual(["git"], [command[0] for command in calls])
+
     def test_javascript_without_test_file_still_gets_syntax_checked(self):
         calls = []
 

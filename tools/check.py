@@ -44,6 +44,10 @@ def main(argv=None) -> int:
         js_tests = [name for name in js_files if name.endswith(".test.mjs")]
         python_files = ["./" + name for name in files if name.endswith(".py")] if selected in (None, "python") else []
         json_files = ["./" + name for name in files if name.endswith(".json")] if selected in (None, "python") else []
+        for name in php_files + js_files + python_files + json_files:
+            if not (ROOT / name).resolve().is_relative_to(ROOT):
+                print(f"Check input outside repository: {name}", file=sys.stderr)
+                return 2
         executables = {}
         for executable, needed in [("php", php_files), ("node", js_files)]:
             if needed:
@@ -90,7 +94,7 @@ def main(argv=None) -> int:
         detail = (error.stderr or b"").decode("utf-8", errors="replace").strip()
         print(f"Cannot enumerate repository files: {detail or error}", file=sys.stderr)
         return 2
-    except (OSError, UnicodeError) as error:
+    except (OSError, UnicodeError, RuntimeError) as error:
         print(f"Cannot run checks: {error}", file=sys.stderr)
         return 2
     print(f"OK: {selected or 'all repository'} checks passed")
