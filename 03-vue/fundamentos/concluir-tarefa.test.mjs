@@ -41,3 +41,12 @@ test('nao devolve colecao com IDs duplicados fora do alvo', () => {
   assert.throws(() => concluirTarefa(tarefas, 1), /duplicado/);
   assert.equal(tarefas[0].concluida, false);
 });
+
+test('rejeita indice ausente sem acionar getter herdado', () => {
+  const tarefas = new Array(1);
+  const prototipo = Object.create(Array.prototype, {
+    0: { get() { assert.fail('Indice herdado foi lido'); } },
+  });
+  Object.setPrototypeOf(tarefas, prototipo);
+  assert.throws(() => concluirTarefa(tarefas, 1), TypeError);
+});

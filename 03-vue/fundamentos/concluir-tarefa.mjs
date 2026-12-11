@@ -6,8 +6,9 @@ export function concluirTarefa(tarefas, id) {
   let indice = -1;
   const ids = new Set();
   for (let i = 0; i < tarefas.length; i += 1) {
+    if (!Object.hasOwn(tarefas, i)) throw new TypeError('Tarefa invalida.');
     const tarefa = tarefas[i];
-    if (!Object.hasOwn(tarefas, i) || tarefa === null || typeof tarefa !== 'object'
+    if (tarefa === null || typeof tarefa !== 'object'
       || !identificadorValido(tarefa.id) || typeof tarefa.concluida !== 'boolean') {
       throw new TypeError('Tarefa invalida.');
     }
