@@ -55,7 +55,7 @@ export function criarConsultaTarefas(buscar = buscarTarefas) {
       const dados = await aguardarComCancelamento(buscar(url, undefined, { signal: controller.signal }), controller.signal);
       if (atual === versao && !controller.signal.aborted) {
         validarTarefas(dados);
-        const copias = dados.map(tarefa => ({ ...tarefa }));
+        const copias = Array.from({ length: dados.length }, (_, indice) => ({ ...dados[indice] }));
         validarTarefas(copias);
         if (atual === versao && !controller.signal.aborted) {
           publicar({ ...estado, dados: Object.freeze(copias.map(Object.freeze)) });

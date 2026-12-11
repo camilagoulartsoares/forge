@@ -271,3 +271,13 @@ test('rejeicoes sem objeto Error continuam visiveis como falhas', async () => {
     consulta.descartar();
   }
 });
+
+test('snapshot copia os indices sem executar map fornecido pela fonte', async () => {
+  const tarefa = { id: 1, titulo: 'Original', concluida: false };
+  const fonte = [tarefa];
+  fonte.map = () => [{ ...tarefa, titulo: 'Substituida' }];
+  const consulta = criarConsultaTarefas(async () => fonte);
+  await consulta.recarregar('/tarefas');
+  assert.deepEqual(consulta.estado.dados, [tarefa]);
+  assert.ok(Object.isFrozen(consulta.estado.dados[0]));
+});
