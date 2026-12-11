@@ -40,9 +40,10 @@ final class PedidosEmJson implements ArmazenamentoPedidos
                 throw new \DomainException('Pedido ja existe.');
             }
             $pedidos[$pedido->id()] = $pedido;
-            $registros = array_map(function (Pedido $item): array {
-                return ['id' => $item->id(), 'itens' => $item->itens()];
-            }, array_values($pedidos));
+            $registros = [];
+            foreach ($pedidos as $item) {
+                $registros[] = ['id' => $item->id(), 'itens' => $item->itens()];
+            }
             $json = json_encode($registros, JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT);
             $temporario = tempnam(dirname($this->arquivo), 'pedidos-');
             if ($temporario === false) throw new \RuntimeException('Falha ao criar arquivo temporario.');
