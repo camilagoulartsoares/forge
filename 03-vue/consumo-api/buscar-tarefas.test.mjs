@@ -125,3 +125,14 @@ test('status HTTP precisa ser numerico e valido mesmo em fontes injetadas', asyn
   const erroDeRede = Response.error();
   await assert.rejects(buscarTarefas('/', async () => erroDeRede), erro => erro instanceof ErroHttp && erro.status === 0);
 });
+
+test('usa o mesmo indicador HTTP na validacao e na decisao de ler o corpo', async () => {
+  let leituras = 0;
+  const resposta = {
+    get ok() { return ++leituras !== 1; },
+    status: 503,
+    json() { assert.fail('Corpo de resposta com falha'); },
+  };
+  await assert.rejects(buscarTarefas('/tarefas', async () => resposta), { name: 'ErroHttp', status: 503 });
+  assert.equal(leituras, 1);
+});

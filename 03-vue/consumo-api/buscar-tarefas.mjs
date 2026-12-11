@@ -52,10 +52,11 @@ export async function buscarTarefas(url, requisitar = globalThis.fetch, { signal
   }
   const resposta = await aguardarComCancelamento(requisitar(url, { headers: { Accept: 'application/json' }, signal }), signal);
   signal?.throwIfAborted();
-  if (resposta === null || typeof resposta !== 'object' || typeof resposta.ok !== 'boolean') {
+  const ok = resposta !== null && typeof resposta === 'object' ? resposta.ok : undefined;
+  if (typeof ok !== 'boolean') {
     throw new TypeError('Resposta HTTP invalida.');
   }
-  if (!resposta.ok) {
+  if (!ok) {
     throw new ErroHttp(resposta.status);
   }
 
