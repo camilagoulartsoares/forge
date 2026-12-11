@@ -70,3 +70,11 @@ test('nao converte titulos ou identificadores invalidos silenciosamente', () => 
   assert.throws(() => ordenarTarefas([{ id: 1, titulo: 'A' }, { id: 1, titulo: 'B' }]), TypeError);
   assert.throws(() => ordenarTarefas(new Array(1)), TypeError);
 });
+
+test('ordena os indices proprios sem usar o iterador da origem', () => {
+  const tarefas = [{ id: 1, titulo: 'B' }, { id: 2, titulo: 'A' }];
+  tarefas[Symbol.iterator] = function* () { yield { id: 3, titulo: 'C' }; };
+  assert.deepEqual(ordenarTarefas(tarefas).map(tarefa => tarefa.id), [2, 1]);
+  delete tarefas[0];
+  assert.throws(() => ordenarTarefas(tarefas), TypeError);
+});

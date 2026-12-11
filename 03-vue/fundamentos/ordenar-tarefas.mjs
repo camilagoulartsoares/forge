@@ -16,16 +16,19 @@ export function ordenarTarefas(tarefas, criterio = 'titulo', direcao = 'asc') {
 
   if (!Array.isArray(tarefas)) throw new TypeError('Lista de tarefas invalida.');
   const ids = new Set();
-  for (const tarefa of tarefas) {
+  const itens = [];
+  for (let indice = 0; indice < tarefas.length; indice += 1) {
+    const tarefa = Object.hasOwn(tarefas, indice) ? tarefas[indice] : null;
     if (tarefa === null || typeof tarefa !== 'object' || !identificadorValido(tarefa.id)
       || ids.has(tarefa.id) || (criterio === 'titulo' && typeof tarefa.titulo !== 'string')) {
       throw new TypeError('Campos de ordenacao invalidos.');
     }
     ids.add(tarefa.id);
+    itens.push(tarefa);
   }
 
   if (criterio === 'data') {
-    for (const tarefa of tarefas) {
+    for (const tarefa of itens) {
       const data = tarefa.criadaEm;
       if (typeof data !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(data)
         || !Number.isFinite(Date.parse(data)) || new Date(data).toISOString() !== data) {
@@ -34,5 +37,5 @@ export function ordenarTarefas(tarefas, criterio = 'titulo', direcao = 'asc') {
     }
   }
 
-  return [...tarefas].sort((a, b) => (direcao === 'desc' ? -1 : 1) * criterios[criterio](a, b) || a.id - b.id);
+  return itens.sort((a, b) => (direcao === 'desc' ? -1 : 1) * criterios[criterio](a, b) || a.id - b.id);
 }
