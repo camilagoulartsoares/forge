@@ -93,6 +93,12 @@ class CheckDocsTests(unittest.TestCase):
         self.assertEqual([], list(link_destinations('[x](<foo<bar.md>)')))
         self.assertEqual(['foo>'], list(link_destinations('[x](foo>)')))
 
+    def test_escaped_parentheses_are_part_of_the_filename(self):
+        (self.root / 'guide (notes).md').touch()
+        errors = self.check(r'[ok](guide%20\(notes\).md) [missing](bad\).md)')
+        self.assertEqual(1, len(errors))
+        self.assertIn('bad).md', errors[0])
+
     def test_missing_local_link_has_line_number(self):
         self.assertIn(":2: missing link", self.check("# Study\n[missing](absent.md)")[0])
 
