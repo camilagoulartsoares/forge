@@ -45,6 +45,11 @@ coleção: `combinar` exige que todos sejam satisfeitos (E lógico) e
 fixo. `pagina` valida o número solicitado contra o total calculado, inclusive
 quando a coleção está vazia, e nunca devolve itens fora do intervalo.
 
+[Notificador](exemplos/Notificador.php) é um contrato implementado por
+`NotificadorNulo` e `NotificadorRegistrador`; `ServicoAlerta` depende apenas da
+interface, então a implementação pode ser trocada sem alterar o serviço
+(inversão de dependência).
+
 O saldo privado só muda pela operação validada da classe. Como exercício,
 tente adicionar zero e um número negativo: ambos devem ser rejeitados sem
 alterar o saldo. Crie duas instâncias e confira que os saldos são independentes.
