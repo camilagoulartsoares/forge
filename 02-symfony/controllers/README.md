@@ -47,3 +47,8 @@ retorna apenas ID e conclusao. Testes cobrem 200, 403, 404, 422 e 500.
 decodifica o corpo, monta o [DTO de atualização](../api/atualizar-tarefa-dto.php)
 e delega a `AtualizarTarefaParcial`. Retorna `200` com a tarefa atualizada,
 `404` se o ID não existir no painel e `422` para um corpo sem campos válidos.
+
+[removerTarefaHttp](remover-tarefa.php) implementa `DELETE /painel/tarefas/{id}`:
+retorna `204` sem corpo quando a tarefa está concluída e pode ser removida,
+`409` quando ela ainda está em aberto (regra de negócio) e `404` quando o ID
+não existe no painel.
