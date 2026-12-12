@@ -50,6 +50,10 @@ quando a coleção está vazia, e nunca devolve itens fora do intervalo.
 interface, então a implementação pode ser trocada sem alterar o serviço
 (inversão de dependência).
 
+[Prazo](exemplos/Prazo.php) encapsula uma data de vencimento calculada a partir
+de uma referência explícita (nunca `new DateTimeImmutable('now')`), o que torna
+`estaVencido` e `diasRestantes` determinísticos e fáceis de testar.
+
 O saldo privado só muda pela operação validada da classe. Como exercício,
 tente adicionar zero e um número negativo: ambos devem ser rejeitados sem
 alterar o saldo. Crie duas instâncias e confira que os saldos são independentes.
