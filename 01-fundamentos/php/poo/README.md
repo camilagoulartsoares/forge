@@ -32,6 +32,11 @@ transições restritas: `podeTransitarPara` consulta as transições válidas a
 partir do caso atual, e estados finais (`Concluida`, `Cancelada`) não aceitam
 nenhuma transição seguinte.
 
+[ExcecoesDominio](exemplos/ExcecoesDominio.php) define uma hierarquia de
+exceções de domínio (`ExcecaoDominio`) e [TransicaoTarefa](exemplos/TransicaoTarefa.php)
+a utiliza para impedir, com `TransicaoDeStatusInvalida`, qualquer mudança de
+`StatusTarefa` fora das transições permitidas.
+
 O saldo privado só muda pela operação validada da classe. Como exercício,
 tente adicionar zero e um número negativo: ambos devem ser rejeitados sem
 alterar o saldo. Crie duas instâncias e confira que os saldos são independentes.
