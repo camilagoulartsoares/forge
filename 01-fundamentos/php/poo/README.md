@@ -41,6 +41,10 @@ a utiliza para impedir, com `TransicaoDeStatusInvalida`, qualquer mudança de
 coleção: `combinar` exige que todos sejam satisfeitos (E lógico) e
 `combinarQualquer` exige que ao menos um seja (OU lógico).
 
+[Paginador](exemplos/Paginador.php) recorta uma coleção em páginas de tamanho
+fixo. `pagina` valida o número solicitado contra o total calculado, inclusive
+quando a coleção está vazia, e nunca devolve itens fora do intervalo.
+
 O saldo privado só muda pela operação validada da classe. Como exercício,
 tente adicionar zero e um número negativo: ambos devem ser rejeitados sem
 alterar o saldo. Crie duas instâncias e confira que os saldos são independentes.
