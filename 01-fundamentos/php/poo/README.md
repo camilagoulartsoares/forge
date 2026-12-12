@@ -22,6 +22,11 @@ O resultado esperado é `Saldo: 3`. Requer PHP 7.4 ou superior.
 
 Veja a [classe Estoque](exemplos/Estoque.php) e o [programa executavel](exemplos/executar.php).
 
+O [value object Email](exemplos/Email.php) encapsula validação e normalização de
+um endereço de e-mail: a instância é imutável e só existe em estado válido.
+Compare instâncias com `igualA`, que ignora caixa, em vez de comparar strings
+diretamente.
+
 O saldo privado só muda pela operação validada da classe. Como exercício,
 tente adicionar zero e um número negativo: ambos devem ser rejeitados sem
 alterar o saldo. Crie duas instâncias e confira que os saldos são independentes.
