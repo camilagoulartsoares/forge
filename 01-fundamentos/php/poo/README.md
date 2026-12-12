@@ -37,6 +37,10 @@ exceções de domínio (`ExcecaoDominio`) e [TransicaoTarefa](exemplos/Transicao
 a utiliza para impedir, com `TransicaoDeStatusInvalida`, qualquer mudança de
 `StatusTarefa` fora das transições permitidas.
 
+[FiltroColecao](exemplos/FiltroColecao.php) combina vários predicados sobre uma
+coleção: `combinar` exige que todos sejam satisfeitos (E lógico) e
+`combinarQualquer` exige que ao menos um seja (OU lógico).
+
 O saldo privado só muda pela operação validada da classe. Como exercício,
 tente adicionar zero e um número negativo: ambos devem ser rejeitados sem
 alterar o saldo. Crie duas instâncias e confira que os saldos são independentes.
