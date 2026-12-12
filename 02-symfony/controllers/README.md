@@ -42,3 +42,8 @@ chamam o servico. Falhas do servico nao viram sucesso. Nao ha servidor instalado
 ja obtida pelo adaptador de autenticacao e o servico existente. Recusa identidade
 invalida antes de interpretar o ID, delega a autorizacao por proprietario e
 retorna apenas ID e conclusao. Testes cobrem 200, 403, 404, 422 e 500.
+
+[atualizarTarefaHttp](atualizar-tarefa.php) implementa `PATCH /painel/tarefas/{id}`:
+decodifica o corpo, monta o [DTO de atualização](../api/atualizar-tarefa-dto.php)
+e delega a `AtualizarTarefaParcial`. Retorna `200` com a tarefa atualizada,
+`404` se o ID não existir no painel e `422` para um corpo sem campos válidos.
