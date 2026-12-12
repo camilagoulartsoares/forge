@@ -1,0 +1,124 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Forge\Painel;
+
+use function Forge\Identidade\identificadorValido;
+use Forge\Identidade\IdentificadorInvalido;
+
+require_once __DIR__ . '/../api/identificador.php';
+
+enum Prioridade: string
+{
+    case Baixa = 'baixa';
+    case Media = 'media';
+    case Alta = 'alta';
+}
+
+final class TarefaPainelNaoEncontrada extends \OutOfBoundsException {}
+
+final class TarefaPainel
+{
+    private int $id;
+    private string $titulo;
+    private Prioridade $prioridade;
+    private bool $concluida;
+
+    public function __construct(int $id, string $titulo, Prioridade $prioridade, bool $concluida = false)
+    {
+        if (!identificadorValido($id)) {
+            throw new IdentificadorInvalido('Identificador deve ser um inteiro positivo seguro.');
+        }
+        if (trim($titulo) === '') {
+            throw new \InvalidArgumentException('Titulo obrigatorio.');
+        }
+        $this->id = $id;
+        $this->titulo = $titulo;
+        $this->prioridade = $prioridade;
+        $this->concluida = $concluida;
+    }
+
+    public function id(): int
+    {
+        return $this->id;
+    }
+
+    public function titulo(): string
+    {
+        return $this->titulo;
+    }
+
+    public function prioridade(): Prioridade
+    {
+        return $this->prioridade;
+    }
+
+    public function concluida(): bool
+    {
+        return $this->concluida;
+    }
+
+    public function comTitulo(string $titulo): self
+    {
+        return new self($this->id, $titulo, $this->prioridade, $this->concluida);
+    }
+
+    public function comPrioridade(Prioridade $prioridade): self
+    {
+        return new self($this->id, $this->titulo, $prioridade, $this->concluida);
+    }
+
+    public function comConcluida(bool $concluida): self
+    {
+        return new self($this->id, $this->titulo, $this->prioridade, $concluida);
+    }
+}
+
+interface RepositorioPainel
+{
+    public function buscar(int $id): ?TarefaPainel;
+
+    public function salvar(TarefaPainel $tarefa): void;
+
+    public function remover(int $id): void;
+
+    /** @return list<TarefaPainel> */
+    public function listarTodas(): array;
+}
+
+final class PainelEmMemoria implements RepositorioPainel
+{
+    /** @var array<int, TarefaPainel> */
+    private array $tarefas = [];
+
+    public function __construct(array $tarefas = [])
+    {
+        foreach ($tarefas as $tarefa) {
+            if (!$tarefa instanceof TarefaPainel || isset($this->tarefas[$tarefa->id()])) {
+                throw new \InvalidArgumentException('Carga inicial invalida ou duplicada.');
+            }
+            $this->tarefas[$tarefa->id()] = $tarefa;
+        }
+    }
+
+    public function buscar(int $id): ?TarefaPainel
+    {
+        return $this->tarefas[$id] ?? null;
+    }
+
+    public function salvar(TarefaPainel $tarefa): void
+    {
+        $this->tarefas[$tarefa->id()] = $tarefa;
+    }
+
+    public function remover(int $id): void
+    {
+        unset($this->tarefas[$id]);
+    }
+
+    public function listarTodas(): array
+    {
+        return array_values($this->tarefas);
+    }
+}

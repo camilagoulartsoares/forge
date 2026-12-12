@@ -48,3 +48,12 @@ O leitor didatico de criacao limita o corpo a 16 KiB (bytes), incluindo campos
 extras e espacos. Acima disso retorna 413 antes da decodificacao e da chamada
 ao servico. Esse limite protege o trabalho de parsing; um servidor real tambem
 precisa limitar a leitura da requisicao antes de montar a string em memoria.
+
+## Painel de tarefas (atualização parcial)
+
+O [domínio do painel](../services/painel-tarefas.php) acrescenta `prioridade`
+(`baixa`, `media`, `alta`) à tarefa. `PATCH /painel/tarefas/{id}` aceita um
+subconjunto de `{"titulo": "...", "prioridade": "..."}`; o
+[DTO de atualização](atualizar-tarefa-dto.php) só aceita campos presentes no
+corpo (omitir um campo preserva o valor atual) e rejeita um corpo sem nenhum
+campo reconhecido com `DadosInvalidos`, listando cada campo problemático.
