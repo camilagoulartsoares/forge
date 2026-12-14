@@ -12,6 +12,16 @@ test('ordena por titulo e desempata pelo identificador', () => {
   assert.deepEqual(ordenarTarefas(tarefas).map((t) => t.id), [1, 2, 3]);
 });
 
+test('ordena sequencias numericas do titulo sem tratar o digito como texto', () => {
+  const numeradas = Object.freeze([
+    Object.freeze({ id: 1, titulo: 'Tarefa 10' }),
+    Object.freeze({ id: 3, titulo: 'Tarefa 2' }),
+    Object.freeze({ id: 2, titulo: 'Tarefa 2' }),
+  ]);
+  assert.deepEqual(ordenarTarefas(numeradas).map((t) => t.id), [2, 3, 1]);
+  assert.deepEqual(ordenarTarefas(numeradas, 'titulo', 'desc').map((t) => t.id), [1, 2, 3]);
+});
+
 test('ordena por data UTC e desempata pelo identificador', () => {
   assert.deepEqual(ordenarTarefas(tarefas, 'data').map((t) => t.id), [1, 3, 2]);
 });

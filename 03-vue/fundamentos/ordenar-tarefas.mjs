@@ -1,6 +1,6 @@
 import { identificadorValido } from './identificador.mjs';
 
-const porTitulo = new Intl.Collator('pt-BR', { sensitivity: 'base' });
+const porTitulo = new Intl.Collator('pt-BR', { sensitivity: 'base', numeric: true });
 
 const criterios = {
   titulo: (a, b) => porTitulo.compare(a.titulo, b.titulo),
