@@ -23,6 +23,7 @@ final class Pedido
         }
 
         $normalizados = [];
+        $codigos = [];
         foreach ($itens as $indice => $item) {
             if ($indice !== count($normalizados)) {
                 throw new InvalidArgumentException('Pedido exige identificador e itens.');
@@ -36,6 +37,10 @@ final class Pedido
                 || !is_int($item['quantidade']) || $item['quantidade'] <= 0) {
                 throw new InvalidArgumentException('Item invalido.');
             }
+            if (isset($codigos[$codigo])) {
+                throw new InvalidArgumentException('Item duplicado.');
+            }
+            $codigos[$codigo] = true;
             $normalizados[] = ['codigo' => $codigo, 'quantidade' => $item['quantidade']];
         }
         $this->id = $id;

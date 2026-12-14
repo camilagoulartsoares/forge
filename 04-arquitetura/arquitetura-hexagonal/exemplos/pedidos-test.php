@@ -97,5 +97,17 @@ foreach ([['bad' . "\xff", [['codigo' => 'A', 'quantidade' => 1]]],
     });
 }
 verificarIgual(1, $spy->gravacoes);
+verificarExcecao(InvalidArgumentException::class, function () use ($caso): void {
+    $caso->executar('duplicado', [
+        ['codigo' => 'Livro', 'quantidade' => 1],
+        ['codigo' => ' Livro ', 'quantidade' => 2],
+    ]);
+});
+verificarIgual(1, $spy->gravacoes);
+$distintos = new Pedido('dois', [
+    ['codigo' => 'Livro', 'quantidade' => 1],
+    ['codigo' => 'Caderno', 'quantidade' => 2],
+]);
+verificarIgual(['Livro', 'Caderno'], array_column($distintos->itens(), 'codigo'));
 $unicode = new Pedido("pedido-\xf0\x9f\x98\x80", [['codigo' => "Caf\xc3\xa9", 'quantidade' => 1]]);
 verificarIgual("Caf\xc3\xa9", $unicode->itens()[0]['codigo']);
