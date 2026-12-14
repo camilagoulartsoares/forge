@@ -4,6 +4,11 @@ import { importarTarefas } from './importar-tarefas.mjs';
 
 const tarefa = Object.freeze({ id: 1, titulo: 'Original', concluida: false });
 const origem = Object.freeze([tarefa]);
+test('importacao descarta campos fora do contrato publico', () => {
+  const json = JSON.stringify([{ id: 2, titulo: 'Nova', concluida: false, nota: 'interna', prioridade: 'alta' }]);
+  assert.deepEqual(importarTarefas([], json), [{ id: 2, titulo: 'Nova', concluida: false }]);
+});
+
 test('importa lote valido e preserva origem', () => {
   const resultado = importarTarefas(origem, '[{"id":2,"titulo":"Nova","concluida":false}]');
   assert.equal(resultado.length, 2);

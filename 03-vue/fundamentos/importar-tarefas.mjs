@@ -8,6 +8,6 @@ export function importarTarefas(tarefas, json) {
   const novas = validarTarefas(decodificarJson(json));
   // Preserva os indices ja validados, sem delegar o snapshot ao iterador da origem.
   const atuais = Array.from({ length: tarefas.length }, (_, indice) => tarefas[indice]);
-  const resultado = atuais.concat(novas.map(tarefa => ({ ...tarefa })));
+  const resultado = atuais.concat(novas.map(({ id, titulo, concluida }) => ({ id, titulo, concluida })));
   return validarTarefas(resultado);
 }
