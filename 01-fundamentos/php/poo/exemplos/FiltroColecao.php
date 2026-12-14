@@ -14,6 +14,9 @@ final class FiltroColecao
         if ($predicados === []) {
             throw new InvalidArgumentException('Informe ao menos um predicado.');
         }
+        if (!array_is_list($itens)) {
+            throw new InvalidArgumentException('A colecao deve ser uma lista.');
+        }
 
         return array_values(array_filter($itens, static function ($item) use ($predicados): bool {
             foreach ($predicados as $predicado) {
@@ -35,6 +38,9 @@ final class FiltroColecao
     {
         if ($predicados === []) {
             throw new InvalidArgumentException('Informe ao menos um predicado.');
+        }
+        if (!array_is_list($itens)) {
+            throw new InvalidArgumentException('A colecao deve ser uma lista.');
         }
 
         return array_values(array_filter($itens, static function ($item) use ($predicados): bool {

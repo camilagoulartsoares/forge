@@ -23,6 +23,13 @@ verificarExcecao(InvalidArgumentException::class, function () use ($numeros): vo
 verificarExcecao(InvalidArgumentException::class, function () use ($numeros): void {
     FiltroColecao::combinarQualquer($numeros);
 });
+$sempre = static fn ($item): bool => true;
+verificarExcecao(InvalidArgumentException::class, function () use ($sempre): void {
+    FiltroColecao::combinar([1 => 10], $sempre);
+});
+verificarExcecao(InvalidArgumentException::class, function () use ($sempre): void {
+    FiltroColecao::combinarQualquer([2 => 'a'], $sempre);
+});
 
 $pessoas = [
     ['nome' => 'Ana', 'idade' => 30, 'ativa' => true],
