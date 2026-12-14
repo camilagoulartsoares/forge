@@ -10,8 +10,19 @@ final class Email
     {
         $normalizado = trim($valor);
         if ($normalizado === ''
-            || preg_match('/^[^@\s]+@[^@\s]+\.[^@\s]+$/u', $normalizado) !== 1
-            || preg_match('//u', $normalizado) !== 1) {
+            || strlen($normalizado) > 254
+            || preg_match('//u', $normalizado) !== 1
+            || preg_match('/\A[^@\s]+@[^@\s]+\.[^@\s]+\z/u', $normalizado) !== 1) {
+            throw new InvalidArgumentException('Email invalido.');
+        }
+        [$local, $dominio] = explode('@', $normalizado);
+        if (strlen($local) > 64
+            || str_contains($local, '..')
+            || str_contains($dominio, '..')
+            || str_starts_with($local, '.')
+            || str_ends_with($local, '.')
+            || str_starts_with($dominio, '.')
+            || str_ends_with($dominio, '.')) {
             throw new InvalidArgumentException('Email invalido.');
         }
         $this->valor = $normalizado;
