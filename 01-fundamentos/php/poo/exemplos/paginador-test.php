@@ -32,6 +32,15 @@ $exato = new Paginador(range(1, 6), 3);
 verificarIgual(2, $exato->totalPaginas());
 verificarIgual([4, 5, 6], $exato->pagina(2));
 verificarIgual(false, $exato->temProximaPagina(2));
+verificarExcecao(OutOfRangeException::class, function () use ($paginador): void {
+    $paginador->temProximaPagina(0);
+});
+verificarExcecao(OutOfRangeException::class, function () use ($paginador): void {
+    $paginador->temProximaPagina(5);
+});
+verificarExcecao(OutOfRangeException::class, function () use ($vazio): void {
+    $vazio->temProximaPagina(1);
+});
 
 verificarExcecao(InvalidArgumentException::class, function (): void {
     new Paginador([1, 2], 0);

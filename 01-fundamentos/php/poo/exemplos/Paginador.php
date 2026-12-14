@@ -42,6 +42,10 @@ final class Paginador
 
     public function temProximaPagina(int $numero): bool
     {
+        if ($numero < 1 || $numero > $this->totalPaginas()) {
+            throw new OutOfRangeException('Numero de pagina deve estar dentro do total disponivel.');
+        }
+
         return $numero < $this->totalPaginas();
     }
 }
