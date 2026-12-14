@@ -24,6 +24,16 @@ verificarExcecao(InvalidArgumentException::class, function () use ($registrador)
 verificarExcecao(InvalidArgumentException::class, function () use ($registrador): void {
     $registrador->enviar('destino@exemplo.com', '   ');
 });
+verificarExcecao(InvalidArgumentException::class, function () use ($registrador): void {
+    $registrador->enviar("\u{00A0}", 'mensagem');
+});
+verificarExcecao(InvalidArgumentException::class, function () use ($nulo): void {
+    $nulo->enviar('destino@exemplo.com', "\u{00A0}");
+});
+verificarIgual(2, $nulo->totalEnviados());
+verificarExcecao(InvalidArgumentException::class, function () use ($servicoRegistrador): void {
+    $servicoRegistrador->alertar('time@exemplo.com', "\u{00A0}");
+});
 verificarIgual(1, count($registrador->historico()));
 
 echo 'OK: notificador' . PHP_EOL;
