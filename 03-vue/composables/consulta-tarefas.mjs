@@ -2,6 +2,19 @@ import { aguardarComCancelamento } from '../consumo-api/aguardar-cancelamento.mj
 import { buscarTarefas } from '../consumo-api/buscar-tarefas.mjs';
 import { validarTarefas } from '../consumo-api/validar-tarefas.mjs';
 
+function copiarContrato(tarefa) {
+  if (tarefa === null || typeof tarefa !== 'object') throw new TypeError('Resposta de tarefas invalida.');
+  const registro = {};
+  for (const campo of ['id', 'titulo', 'concluida']) {
+    const descritor = Object.getOwnPropertyDescriptor(tarefa, campo);
+    if (!descritor?.enumerable || !Object.hasOwn(descritor, 'value')) {
+      throw new TypeError('Resposta de tarefas invalida.');
+    }
+    registro[campo] = descritor.value;
+  }
+  return registro;
+}
+
 export function criarConsultaTarefas(buscar = buscarTarefas) {
   let estado = Object.freeze({ dados: Object.freeze([]), erro: null, carregando: false });
   let versao = 0;
@@ -55,7 +68,7 @@ export function criarConsultaTarefas(buscar = buscarTarefas) {
       const dados = await aguardarComCancelamento(buscar(url, undefined, { signal: controller.signal }), controller.signal);
       if (atual === versao && !controller.signal.aborted) {
         validarTarefas(dados);
-        const copias = Array.from({ length: dados.length }, (_, indice) => ({ ...dados[indice] }));
+        const copias = Array.from({ length: dados.length }, (_, indice) => copiarContrato(dados[indice]));
         validarTarefas(copias);
         if (atual === versao && !controller.signal.aborted) {
           publicar({ ...estado, dados: Object.freeze(copias.map(Object.freeze)) });

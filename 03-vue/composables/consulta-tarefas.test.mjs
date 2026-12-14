@@ -208,24 +208,40 @@ test('rejeicao assincrona de assinante e diagnosticada sem falhar a consulta', a
   assert.ok(erros.some(([, erro]) => erro.message === 'Falha assincrona'));
 });
 
-test('copia nao publica dados alterados por getters de metadados', async () => {
-  const tarefa = { get extra() { this.id = 0; return 'meta'; }, id: 1, titulo: 'A', concluida: false };
+test('copia publica so o contrato e nao aciona getters de metadados', async () => {
+  let leituras = 0;
+  const tarefa = {
+    get extra() { leituras += 1; this.id = 0; return 'meta'; },
+    id: 1,
+    titulo: 'A',
+    concluida: false,
+    nota: 'local',
+  };
   const consulta = criarConsultaTarefas(async () => [tarefa]);
   await consulta.recarregar('/tarefas');
-  assert.deepEqual(consulta.estado.dados, []);
-  assert.ok(consulta.estado.erro instanceof TypeError);
+  assert.equal(leituras, 0);
+  assert.equal(tarefa.id, 1);
+  assert.equal(consulta.estado.erro, null);
+  assert.deepEqual(consulta.estado.dados, [{ id: 1, titulo: 'A', concluida: false }]);
 });
-test('reentrada durante copia nao publica snapshot de consulta superada', async () => {
+test('getter alheio nao reentra na consulta durante a copia', async () => {
+  let reentradas = 0;
   let consulta;
-  let nova;
-  const antiga = { get extra() { nova = consulta.recarregar('nova'); return 'meta'; }, id: 1, titulo: 'Antiga', concluida: false };
-  const snapshots = [];
-  consulta = criarConsultaTarefas(async url => url === 'antiga' ? [antiga] : [{ id: 2, titulo: 'Nova', concluida: false }]);
-  consulta.assinar(estado => snapshots.push(estado.dados.map(t => t.id)));
+  consulta = criarConsultaTarefas(async (url) => {
+    if (url === 'nova') reentradas += 1;
+    return [{
+      get extra() { consulta.recarregar('nova'); return 'meta'; },
+      id: 1,
+      titulo: 'Antiga',
+      concluida: false,
+    }];
+  });
   await consulta.recarregar('antiga');
-  await nova;
-  assert.equal(snapshots.some(ids => ids.includes(1)), false);
-  assert.equal(consulta.estado.dados[0].id, 2);
+  await new Promise(setImmediate);
+  assert.equal(reentradas, 0);
+  assert.equal(consulta.estado.erro, null);
+  assert.equal(consulta.estado.dados[0].id, 1);
+  assert.equal(consulta.estado.dados[0].titulo, 'Antiga');
 });
 
 test('cancelar libera a promessa de recarregar mesmo se buscar ignora signal', { timeout: 1000 }, async () => {
