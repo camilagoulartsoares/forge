@@ -25,7 +25,7 @@ jobs:
           - os: ubuntu-24.04
             node: '18.13.0'
             python: '3.10'
-            php: '7.4'
+            php: '8.1'
           - os: windows-2022
             node: '24'
             python: '3.11'

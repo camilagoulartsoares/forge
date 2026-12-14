@@ -2,7 +2,7 @@
 
 ## Todas as verificações
 
-Com Python 3.10+, Git, PHP 7.4+ (64 bits) e Node.js 18.13+, execute `python tools/check.py`
+Com Python 3.10+, Git, PHP 8.1+ (64 bits) e Node.js 18.13+, execute `python tools/check.py`
 na raiz. O comando roda o verificador Markdown, os testes Python/SQL, a sintaxe
 de todos os arquivos PHP, as suítes PHP e os testes JavaScript. Não instala
 dependências nem exige banco ou acesso à rede. Interrompe na primeira falha
@@ -32,8 +32,9 @@ e números não padronizados como NaN, que podem causar diferenças entre runtim
 
 O workflow [Repository checks](../.github/workflows/checks.yml) executa a suíte
 completa em pushes e pull requests para `main`. A matriz cobre Ubuntu 24.04 com
-Node.js 18.13.0, Python 3.10 e PHP 7.4 (mínimos suportados); o job Windows
+Node.js 18.13.0, Python 3.10 e PHP 8.1 (mínimos suportados); o job Windows
 Server 2022 usa Node.js 24, Python 3.11 e PHP 8.3. Ambos usam PHP de 64 bits.
+O piso de PHP é 8.1 porque os exemplos usam enums respaldados e `match`.
 Assim, mudanças não podem exigir silenciosamente uma versão acima do mínimo
 documentado. Isso não valida todas as combinações de
 versões aceitas pelo executor. Cada comando tem prazo de 60 segundos e cada
@@ -79,7 +80,7 @@ quando ainda aparecem no indice Git. Links de documentos existentes para esses
 arquivos continuam sendo erros. Isso permite verificar uma remocao antes do
 commit sem mascarar referencias quebradas.
 
-O executor confere PHP 7.4+ (64 bits) e Node.js 18.13+ antes dos linters da area.
+O executor confere PHP 8.1+ (64 bits) e Node.js 18.13+ antes dos linters da area.
 O minimo de Node inclui as APIs de mocks utilizadas pelos testes, introduzidas
 na versao 18.13, conforme a [documentacao do test runner](https://nodejs.org/download/release/latest-v18.x/docs/api/test.html#class-mocktracker).
 Runtime presente mas antigo retorna codigo 2 com diagnostico explicito.

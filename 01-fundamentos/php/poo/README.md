@@ -16,7 +16,7 @@ Introdução ao PHP.
 ## Como executar
 
 Na raiz do repositorio, execute `php 01-fundamentos/php/poo/exemplos/executar.php`.
-O resultado esperado é `Saldo: 3`. Requer PHP 7.4 ou superior.
+O resultado esperado é `Saldo: 3`. Requer PHP 8.1 ou superior.
 
 ## Exemplos
 
