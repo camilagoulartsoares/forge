@@ -45,12 +45,8 @@ function atualizarTarefaHttp(int $id, string $corpo, string $tipo, \Forge\Painel
             'prioridade' => $tarefa->prioridade()->value,
             'concluida' => $tarefa->concluida(),
         ]];
-    } catch (\Forge\Painel\DadosInvalidos $erro) {
-        return ['status' => 422, 'cabecalhos' => ['Content-Type' => 'application/json'],
-            'corpo' => ['erro' => 'entrada_invalida', 'campos' => $erro->campos()]];
-    } catch (\Forge\Painel\TarefaPainelNaoEncontrada $erro) {
-        return ['status' => 404, 'cabecalhos' => ['Content-Type' => 'application/json'],
-            'corpo' => ['erro' => 'tarefa_nao_encontrada']];
+    } catch (\Forge\Painel\DadosInvalidos | \Forge\Painel\TarefaPainelNaoEncontrada $erro) {
+        return respostaErro($erro);
     } catch (\Throwable $erro) {
         return respostaErro($erro);
     }

@@ -6,6 +6,8 @@ namespace Forge\Http;
 
 require_once __DIR__ . '/../controllers/ler-criacao-tarefa.php';
 require_once __DIR__ . '/../services/concluir-tarefa.php';
+require_once __DIR__ . '/../services/remover-tarefa.php';
+require_once __DIR__ . '/atualizar-tarefa-dto.php';
 require_once __DIR__ . '/identificador.php';
 
 // Descreve a resposta; o framework e responsavel por emiti-la.
@@ -31,9 +33,16 @@ function respostaErro(\Throwable $erro): array
     } elseif ($erro instanceof \Forge\Aplicacao\AcessoNegado) {
         $status = 403;
         $corpo = ['erro' => 'acesso_negado'];
-    } elseif ($erro instanceof \Forge\Aplicacao\TarefaNaoEncontrada) {
+    } elseif ($erro instanceof \Forge\Aplicacao\TarefaNaoEncontrada
+        || $erro instanceof \Forge\Painel\TarefaPainelNaoEncontrada) {
         $status = 404;
         $corpo = ['erro' => 'tarefa_nao_encontrada'];
+    } elseif ($erro instanceof \Forge\Painel\RemocaoNaoPermitida) {
+        $status = 409;
+        $corpo = ['erro' => 'remocao_nao_permitida'];
+    } elseif ($erro instanceof \Forge\Painel\DadosInvalidos) {
+        $status = 422;
+        $corpo = ['erro' => 'entrada_invalida', 'campos' => $erro->campos()];
     }
     return ['status' => $status, 'cabecalhos' => ['Content-Type' => 'application/json'], 'corpo' => $corpo];
 }

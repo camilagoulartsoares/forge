@@ -14,6 +14,9 @@ foreach ([
     [new Forge\Http\EntradaInvalida(['titulo' => 'Obrigatorio.']), 422, 'entrada_invalida'],
     [new Forge\Aplicacao\AcessoNegado('interno'), 403, 'acesso_negado'],
     [new Forge\Aplicacao\TarefaNaoEncontrada('interno'), 404, 'tarefa_nao_encontrada'],
+    [new Forge\Painel\TarefaPainelNaoEncontrada('interno'), 404, 'tarefa_nao_encontrada'],
+    [new Forge\Painel\RemocaoNaoPermitida('interno'), 409, 'remocao_nao_permitida'],
+    [new Forge\Painel\DadosInvalidos(['concluida' => 'Campo nao permitido.']), 422, 'entrada_invalida'],
     [new RuntimeException('senha=segredo'), 500, 'erro_interno'],
     [new TypeError('caminho interno'), 500, 'erro_interno'],
 ] as [$erro, $status, $codigo]) {
@@ -24,6 +27,7 @@ foreach ([
     if ($status === 500) verificarIgual(['erro' => 'erro_interno'], $resposta['corpo']);
 }
 verificarIgual(['titulo' => 'Obrigatorio.'], Forge\Http\respostaErro(new Forge\Http\EntradaInvalida(['titulo' => 'Obrigatorio.']))['corpo']['campos']);
+verificarIgual(['concluida' => 'Campo nao permitido.'], Forge\Http\respostaErro(new Forge\Painel\DadosInvalidos(['concluida' => 'Campo nao permitido.']))['corpo']['campos']);
 echo "OK: respostas de erro HTTP\n";
 
 try {
