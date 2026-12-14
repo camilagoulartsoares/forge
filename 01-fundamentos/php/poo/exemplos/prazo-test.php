@@ -26,5 +26,19 @@ verificarIgual(0, $imediato->diasRestantes($hoje));
 verificarExcecao(InvalidArgumentException::class, function () use ($hoje): void {
     Prazo::apartirDeDias(-1, $hoje);
 });
+verificarExcecao(InvalidArgumentException::class, function () use ($hoje): void {
+    Prazo::apartirDeDias(36501, $hoje);
+});
+verificarIgual('2125-12-17', Prazo::apartirDeDias(36500, $hoje)->vencimento()->format('Y-m-d'));
+
+$fuso = new DateTimeZone('UTC');
+$noHorario = new Prazo(new DateTimeImmutable('2026-01-15 10:00:00', $fuso));
+verificarIgual(1, $noHorario->diasRestantes(new DateTimeImmutable('2026-01-15 09:00:00', $fuso)));
+verificarIgual(1, $noHorario->diasRestantes(new DateTimeImmutable('2026-01-14 10:00:01', $fuso)));
+verificarIgual(0, $noHorario->diasRestantes(new DateTimeImmutable('2026-01-15 10:00:00', $fuso)));
+verificarIgual(false, $noHorario->estaVencido(new DateTimeImmutable('2026-01-15 09:59:59', $fuso)));
+verificarIgual(-1, $noHorario->diasRestantes(new DateTimeImmutable('2026-01-15 10:00:01', $fuso)));
+verificarIgual(true, $noHorario->estaVencido(new DateTimeImmutable('2026-01-15 10:00:01', $fuso)));
+verificarIgual(-5, $noHorario->diasRestantes(new DateTimeImmutable('2026-01-20 10:00:00', $fuso)));
 
 echo 'OK: prazo' . PHP_EOL;
