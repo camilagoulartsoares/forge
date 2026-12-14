@@ -44,4 +44,15 @@ try {
     verificarIgual(true, array_key_exists('prioridade', $erro->campos()));
 }
 
+try {
+    DadosAtualizacaoTarefa::fromArray(['titulo' => 'Valido', 'concluida' => true]);
+    throw new RuntimeException('Deveria ter lancado DadosInvalidos.');
+} catch (DadosInvalidos $erro) {
+    verificarIgual('Campo nao permitido.', $erro->campos()['concluida']);
+    verificarIgual(false, array_key_exists('titulo', $erro->campos()));
+}
+verificarExcecao(DadosInvalidos::class, function (): void {
+    DadosAtualizacaoTarefa::fromArray(['concluida' => true]);
+});
+
 echo 'OK: atualizar-tarefa-dto' . PHP_EOL;

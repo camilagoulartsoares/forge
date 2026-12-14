@@ -42,6 +42,11 @@ final class DadosAtualizacaoTarefa
     public static function fromArray(array $dados): self
     {
         $campos = [];
+        foreach ($dados as $campo => $_valor) {
+            if ($campo !== 'titulo' && $campo !== 'prioridade') {
+                $campos[(string) $campo] = 'Campo nao permitido.';
+            }
+        }
         $titulo = null;
         if (array_key_exists('titulo', $dados)) {
             $validado = validarTitulo($dados['titulo']);

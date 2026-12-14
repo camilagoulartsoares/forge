@@ -42,6 +42,13 @@ verificarIgual(422, $resposta['status']);
 $resposta = \Forge\Http\atualizarTarefaHttp(1, '{}', 'application/json', $servico);
 verificarIgual(422, $resposta['status']);
 
+[$repositorio, $servico] = painelComTarefa();
+$resposta = \Forge\Http\atualizarTarefaHttp(1, '{"titulo":"Ok","concluida":true}', 'application/json', $servico);
+verificarIgual(422, $resposta['status']);
+verificarIgual('Campo nao permitido.', $resposta['corpo']['campos']['concluida']);
+verificarIgual('Rascunho', $repositorio->buscar(1)->titulo());
+verificarIgual(false, $repositorio->buscar(1)->concluida());
+
 [, $servico] = painelComTarefa();
 $resposta = \Forge\Http\atualizarTarefaHttp(1, '{"titulo":"X"}', 'text/plain', $servico);
 verificarIgual(415, $resposta['status']);
