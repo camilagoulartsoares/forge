@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace Forge\Painel;
 
 use function Forge\Identidade\identificadorValido;
+use function Forge\Tarefas\validarTitulo;
 use Forge\Identidade\IdentificadorInvalido;
 
 require_once __DIR__ . '/../api/identificador.php';
+require_once __DIR__ . '/../api/validar-titulo.php';
 
 enum Prioridade: string
 {
@@ -30,11 +32,12 @@ final class TarefaPainel
         if (!identificadorValido($id)) {
             throw new IdentificadorInvalido('Identificador deve ser um inteiro positivo seguro.');
         }
-        if (trim($titulo) === '') {
-            throw new \InvalidArgumentException('Titulo obrigatorio.');
+        $validado = validarTitulo($titulo);
+        if (!$validado['valido']) {
+            throw new \InvalidArgumentException($validado['erro']);
         }
         $this->id = $id;
-        $this->titulo = $titulo;
+        $this->titulo = $validado['titulo'];
         $this->prioridade = $prioridade;
         $this->concluida = $concluida;
     }
