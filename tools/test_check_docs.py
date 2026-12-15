@@ -116,6 +116,12 @@ class CheckDocsTests(unittest.TestCase):
         self.assertEqual(1, result.returncode, result.stderr)
         self.assertIn('GUIDE.MD:1: missing link', result.stderr)
 
+    def test_network_path_without_hostname_is_invalid(self):
+        self.assertEqual([], self.check('[web](//example.invalid:443/path)'))
+        errors = self.check('[web](//:443/path)')
+        self.assertEqual(1, len(errors))
+        self.assertIn('must include a host', errors[0])
+
     def test_missing_local_link_has_line_number(self):
         self.assertIn(":2: missing link", self.check("# Study\n[missing](absent.md)")[0])
 
