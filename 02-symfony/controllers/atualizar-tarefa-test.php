@@ -53,4 +53,9 @@ verificarIgual(false, $repositorio->buscar(1)->concluida());
 $resposta = \Forge\Http\atualizarTarefaHttp(1, '{"titulo":"X"}', 'text/plain', $servico);
 verificarIgual(415, $resposta['status']);
 
+foreach (['[]', '{"titulo":"A","titulo":"B"}', "\"\xff\""] as $corpo) {
+    verificarIgual(400, \Forge\Http\atualizarTarefaHttp(1, $corpo, 'application/json', $servico)['status']);
+}
+verificarIgual(413, \Forge\Http\atualizarTarefaHttp(1, str_repeat(' ', 16385), 'application/json', $servico)['status']);
+
 echo 'OK: controller HTTP de atualizacao parcial' . PHP_EOL;

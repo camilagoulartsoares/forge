@@ -8,27 +8,10 @@ require_once __DIR__ . '/ler-criacao-tarefa.php';
 require_once __DIR__ . '/../api/resposta-erro.php';
 require_once __DIR__ . '/../services/atualizar-tarefa-parcial.php';
 require_once __DIR__ . '/../api/identificador.php';
-require_once __DIR__ . '/../../01-fundamentos/php/introducao/exemplos/json-estrito.php';
 
 function lerCorpoAtualizacao(string $corpo, string $tipo): array
 {
-    if (preg_match('/[\x00-\x08\x0A-\x1F\x7F]/', $tipo)
-        || strtolower(trim(explode(';', $tipo, 2)[0])) !== 'application/json') {
-        throw new TipoConteudoNaoSuportado('Esperado application/json.');
-    }
-    if (strlen($corpo) > 16384) {
-        throw new CorpoMuitoGrande('Corpo excede 16 KiB.');
-    }
-    try {
-        $entrada = \Forge\Json\decodificarJson($corpo);
-    } catch (\JsonException $erro) {
-        throw new CorpoJsonInvalido('Corpo JSON invalido.', $erro->getCode(), $erro);
-    }
-    if (!$entrada instanceof \stdClass) {
-        throw new CorpoJsonInvalido('Esperado objeto JSON.');
-    }
-
-    return get_object_vars($entrada);
+    return get_object_vars(lerObjetoJson($corpo, $tipo));
 }
 
 function atualizarTarefaHttp(int $id, string $corpo, string $tipo, \Forge\Painel\AtualizarTarefaParcial $servico): array

@@ -38,7 +38,7 @@ final class CorpoJsonInvalido extends \JsonException {}
 
 final class TipoConteudoNaoSuportado extends \RuntimeException {}
 
-function lerCriacaoTarefa(string $corpo, string $tipo = 'application/json'): array
+function lerObjetoJson(string $corpo, string $tipo): \stdClass
 {
     if (preg_match('/[\x00-\x08\x0A-\x1F\x7F]/', $tipo)
         || strtolower(trim(explode(';', $tipo, 2)[0])) !== 'application/json') {
@@ -53,6 +53,12 @@ function lerCriacaoTarefa(string $corpo, string $tipo = 'application/json'): arr
     if (!$entrada instanceof \stdClass) {
         throw new CorpoJsonInvalido('Esperado objeto JSON.');
     }
+    return $entrada;
+}
+
+function lerCriacaoTarefa(string $corpo, string $tipo = 'application/json'): array
+{
+    $entrada = lerObjetoJson($corpo, $tipo);
     $titulo = \Forge\Tarefas\validarTitulo($entrada->titulo ?? null);
     if (!$titulo['valido']) {
         throw new EntradaInvalida(['titulo' => $titulo['erro']]);
