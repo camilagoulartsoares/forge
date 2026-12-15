@@ -58,4 +58,18 @@ foreach (['[]', '{"titulo":"A","titulo":"B"}', "\"\xff\""] as $corpo) {
 }
 verificarIgual(413, \Forge\Http\atualizarTarefaHttp(1, str_repeat(' ', 16385), 'application/json', $servico)['status']);
 
+require_once __DIR__ . '/remover-tarefa.php';
+$repositorio = new class implements \Forge\Painel\RepositorioPainel {
+    public array $mutacoes = [];
+    public function buscar(int $id): ?TarefaPainel { return new TarefaPainel(2, 'Outra', Prioridade::Baixa, true); }
+    public function salvar(TarefaPainel $tarefa): void { $this->mutacoes[] = $tarefa->id(); }
+    public function remover(int $id): void { $this->mutacoes[] = $id; }
+    public function listarTodas(): array { return []; }
+};
+verificarIgual(500, \Forge\Http\atualizarTarefaHttp(
+    1, '{"titulo":"Novo"}', 'application/json', new AtualizarTarefaParcial($repositorio)
+)['status']);
+verificarIgual(500, \Forge\Http\removerTarefaHttp(1, new \Forge\Painel\RemoverTarefa($repositorio))['status']);
+verificarIgual([], $repositorio->mutacoes);
+
 echo 'OK: controller HTTP de atualizacao parcial' . PHP_EOL;

@@ -27,6 +27,9 @@ final class RemoverTarefa
         if ($tarefa === null) {
             throw new TarefaPainelNaoEncontrada('Tarefa do painel nao encontrada.');
         }
+        if ($tarefa->id() !== $id) {
+            throw new \UnexpectedValueException('Repositorio retornou outra tarefa.');
+        }
         if (!$tarefa->concluida()) {
             throw new RemocaoNaoPermitida('Apenas tarefas concluidas podem ser removidas.');
         }
