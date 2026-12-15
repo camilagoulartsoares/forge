@@ -24,7 +24,8 @@ final class Paginador
 
     public function totalPaginas(): int
     {
-        return $this->totalItens() === 0 ? 0 : (int) ceil($this->totalItens() / $this->itensPorPagina);
+        $total = $this->totalItens();
+        return $total === 0 ? 0 : intdiv($total - 1, $this->itensPorPagina) + 1;
     }
 
     /** @return array<int, mixed> */
