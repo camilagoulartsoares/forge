@@ -8,11 +8,10 @@ final class Email
 
     public function __construct(string $valor)
     {
-        $normalizado = trim($valor);
+        $normalizado = trim($valor, " \t\n\r\v");
         if ($normalizado === ''
             || strlen($normalizado) > 254
-            || preg_match('//u', $normalizado) !== 1
-            || preg_match('/\A[^@\s]+@[^@\s]+\.[^@\s]+\z/u', $normalizado) !== 1) {
+            || preg_match('/\A[^@\s\p{Cc}]+@[^@\s\p{Cc}]+\.[^@\s\p{Cc}]+\z/u', $normalizado) !== 1) {
             throw new InvalidArgumentException('Email invalido.');
         }
         [$local, $dominio] = explode('@', $normalizado);
