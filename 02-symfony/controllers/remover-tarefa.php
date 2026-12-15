@@ -16,8 +16,6 @@ function removerTarefaHttp(int $id, \Forge\Painel\RemoverTarefa $servico): array
     try {
         $servico->executar($id);
         return ['status' => 204, 'cabecalhos' => [], 'corpo' => null];
-    } catch (\Forge\Painel\TarefaPainelNaoEncontrada | \Forge\Painel\RemocaoNaoPermitida $erro) {
-        return respostaErro($erro);
     } catch (\Throwable $erro) {
         return respostaErro($erro);
     }

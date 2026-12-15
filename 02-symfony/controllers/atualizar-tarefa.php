@@ -28,8 +28,6 @@ function atualizarTarefaHttp(int $id, string $corpo, string $tipo, \Forge\Painel
             'prioridade' => $tarefa->prioridade()->value,
             'concluida' => $tarefa->concluida(),
         ]];
-    } catch (\Forge\Painel\DadosInvalidos | \Forge\Painel\TarefaPainelNaoEncontrada $erro) {
-        return respostaErro($erro);
     } catch (\Throwable $erro) {
         return respostaErro($erro);
     }
