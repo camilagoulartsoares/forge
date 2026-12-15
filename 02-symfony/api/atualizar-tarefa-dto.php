@@ -59,10 +59,10 @@ final class DadosAtualizacaoTarefa
 
         $prioridade = null;
         if (array_key_exists('prioridade', $dados)) {
-            if (!is_string($dados['prioridade']) || Prioridade::tryFrom($dados['prioridade']) === null) {
+            $valor = $dados['prioridade'];
+            $prioridade = is_string($valor) ? Prioridade::tryFrom($valor) : null;
+            if ($prioridade === null) {
                 $campos['prioridade'] = 'Prioridade deve ser baixa, media ou alta.';
-            } else {
-                $prioridade = Prioridade::from($dados['prioridade']);
             }
         }
 
