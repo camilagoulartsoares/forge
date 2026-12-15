@@ -122,6 +122,14 @@ class CheckDocsTests(unittest.TestCase):
         self.assertEqual(1, len(errors))
         self.assertIn('must include a host', errors[0])
 
+    def test_unicode_space_can_be_part_of_a_bare_destination(self):
+        name = 'my\u00a0notes.md'
+        (self.root / name).touch()
+        self.assertEqual([], self.check(f'[notes]({name})'))
+        errors = self.check('[notes](absent\u00a0notes.md)')
+        self.assertEqual(1, len(errors))
+        self.assertIn('missing link', errors[0])
+
     def test_missing_local_link_has_line_number(self):
         self.assertIn(":2: missing link", self.check("# Study\n[missing](absent.md)")[0])
 
