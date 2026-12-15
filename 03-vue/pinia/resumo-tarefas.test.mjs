@@ -1,6 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { resumirTarefas } from './resumo-tarefas.mjs';
+
+test('resume os registros mesmo com reduce sobrescrito na origem', () => {
+  const tarefas = [{ id: 1, titulo: 'Revisar', concluida: true }];
+  tarefas.reduce = () => 10;
+  assert.deepEqual(resumirTarefas(tarefas), { total: 1, pendentes: 0, concluidas: 1 });
+});
 import { concluirTarefa } from '../fundamentos/concluir-tarefa.mjs';
 
 test('deriva resumo da mesma lista e reflete conclusao sem sincronizacao manual', () => {
