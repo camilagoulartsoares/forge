@@ -42,4 +42,10 @@ $resultado = FiltroColecao::combinar($pessoas, $adulta, $ativa);
 verificarIgual(1, count($resultado));
 verificarIgual('Ana', $resultado[0]['nome']);
 
+$falhar = static function (): bool {
+    throw new RuntimeException('Este predicado nao deveria ser chamado.');
+};
+verificarIgual([], FiltroColecao::combinar([1], $par, $falhar));
+verificarIgual([2], FiltroColecao::combinarQualquer([2], $par, $falhar));
+
 echo 'OK: filtro-colecao' . PHP_EOL;
