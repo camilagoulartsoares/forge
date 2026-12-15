@@ -126,6 +126,18 @@ test('status HTTP precisa ser numerico e valido mesmo em fontes injetadas', asyn
   await assert.rejects(buscarTarefas('/', async () => erroDeRede), erro => erro instanceof ErroHttp && erro.status === 0);
 });
 
+test('cancelamento ao ler o indicador HTTP impede a leitura do corpo', async () => {
+  const controlador = new AbortController();
+  const resposta = {
+    get ok() { controlador.abort(); return true; },
+    json() { assert.fail('Corpo lido apos cancelamento'); },
+  };
+  await assert.rejects(
+    buscarTarefas('/tarefas', async () => resposta, { signal: controlador.signal }),
+    { name: 'AbortError' },
+  );
+});
+
 test('usa o mesmo indicador HTTP na validacao e na decisao de ler o corpo', async () => {
   let leituras = 0;
   const resposta = {

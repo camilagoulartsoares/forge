@@ -60,6 +60,7 @@ export async function buscarTarefas(url, requisitar = globalThis.fetch, { signal
     throw new ErroHttp(resposta.status);
   }
 
+  signal?.throwIfAborted();
   const tarefas = await aguardarComCancelamento(resposta.json(), signal);
   signal?.throwIfAborted();
   return validarTarefas(tarefas);
