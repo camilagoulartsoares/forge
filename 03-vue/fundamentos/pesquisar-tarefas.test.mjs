@@ -2,6 +2,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { pesquisarTarefas } from './pesquisar-tarefas.mjs';
 
+test('pesquisa utiliza o titulo validado', () => {
+  let leituras = 0;
+  const tarefa = { get titulo() { return ++leituras === 1 ? 'Revisar' : null; } };
+  assert.deepEqual(pesquisarTarefas([tarefa], 'revisar'), [tarefa]);
+  assert.equal(leituras, 1);
+});
+
 const tarefas = Object.freeze([
   Object.freeze({ id: 1, titulo: 'Revisão da API' }),
   Object.freeze({ id: 2, titulo: 'Estudar PHP' }),

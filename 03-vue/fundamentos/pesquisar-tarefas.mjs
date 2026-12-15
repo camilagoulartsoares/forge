@@ -5,15 +5,14 @@ export function pesquisarTarefas(tarefas, consulta) {
     throw new TypeError('Consulta deve ser textual.');
   }
   if (!Array.isArray(tarefas)) throw new TypeError('Lista de tarefas invalida.');
-  for (let indice = 0; indice < tarefas.length; indice += 1) {
-    if (!Object.hasOwn(tarefas, indice) || typeof tarefas[indice]?.titulo !== 'string') {
-      throw new TypeError('Titulo deve ser textual.');
-    }
-  }
   const termos = [...new Set(normalizar(consulta).trim().split(/\s+/).filter(Boolean))];
-  if (termos.length === 0) return [...tarefas];
-  return tarefas.filter((tarefa) => {
-    const titulo = normalizar(tarefa.titulo);
-    return termos.every((termo) => titulo.includes(termo));
-  });
+  const encontradas = [];
+  for (let indice = 0; indice < tarefas.length; indice += 1) {
+    const tarefa = Object.hasOwn(tarefas, indice) ? tarefas[indice] : null;
+    const titulo = tarefa?.titulo;
+    if (typeof titulo !== 'string') throw new TypeError('Titulo deve ser textual.');
+    const normalizado = termos.length ? normalizar(titulo) : '';
+    if (termos.every(termo => normalizado.includes(termo))) encontradas.push(tarefa);
+  }
+  return encontradas;
 }
