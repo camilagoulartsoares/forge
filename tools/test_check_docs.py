@@ -106,6 +106,16 @@ class CheckDocsTests(unittest.TestCase):
                 self.assertEqual(1, len(errors))
                 self.assertIn('Control character in path', errors[0])
 
+    def test_cli_checks_uppercase_markdown_extensions(self):
+        subprocess.run(['git', 'init', '-q', str(self.root)], check=True)
+        document = self.root / 'GUIDE.MD'
+        document.write_text('[missing](absent.md)', encoding='utf-8')
+        subprocess.run(['git', '-C', str(self.root), 'add', '-f', '--', document.name], check=True)
+        result = subprocess.run([sys.executable, str(Path(__file__).with_name('check_docs.py')),
+                                 '--root', str(self.root)], capture_output=True, text=True, timeout=10)
+        self.assertEqual(1, result.returncode, result.stderr)
+        self.assertIn('GUIDE.MD:1: missing link', result.stderr)
+
     def test_missing_local_link_has_line_number(self):
         self.assertIn(":2: missing link", self.check("# Study\n[missing](absent.md)")[0])
 

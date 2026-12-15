@@ -211,7 +211,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         result = subprocess.run(
-            ["git", "-C", str(args.root), "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "*.md"],
+            ["git", "-C", str(args.root), "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", ":(icase)*.md"],
             capture_output=True,
             check=True,
         )
