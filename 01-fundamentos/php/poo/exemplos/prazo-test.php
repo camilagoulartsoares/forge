@@ -41,4 +41,11 @@ verificarIgual(-1, $noHorario->diasRestantes(new DateTimeImmutable('2026-01-15 1
 verificarIgual(true, $noHorario->estaVencido(new DateTimeImmutable('2026-01-15 10:00:01', $fuso)));
 verificarIgual(-5, $noHorario->diasRestantes(new DateTimeImmutable('2026-01-20 10:00:00', $fuso)));
 
+verificarIgual(1, $noHorario->diasRestantes(new DateTimeImmutable('2026-01-15 09:59:59.999999', $fuso)));
+verificarIgual(-1, $noHorario->diasRestantes(new DateTimeImmutable('2026-01-15 10:00:00.000001', $fuso)));
+verificarIgual(2, $noHorario->diasRestantes(new DateTimeImmutable('2026-01-14 09:59:59.999999', $fuso)));
+$fusoVerao = new DateTimeZone('America/New_York');
+$antesDaMudanca = new DateTimeImmutable('2026-10-31 12:00:00', $fusoVerao);
+verificarIgual(2, Prazo::apartirDeDias(1, $antesDaMudanca)->diasRestantes($antesDaMudanca));
+
 echo 'OK: prazo' . PHP_EOL;

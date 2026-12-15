@@ -35,16 +35,13 @@ final class Prazo
 
     public function diasRestantes(DateTimeImmutable $referencia): int
     {
-        $segundos = $this->vencimento->getTimestamp() - $referencia->getTimestamp();
-        if ($segundos === 0) {
-            return 0;
-        }
-        // Qualquer fração ainda vigente conta como um dia; qualquer atraso também.
-        $dias = intdiv($segundos, 86400);
-        if ($segundos % 86400 !== 0) {
-            $dias += $segundos > 0 ? 1 : -1;
+        $utc = new DateTimeZone('UTC');
+        $intervalo = $referencia->setTimezone($utc)->diff($this->vencimento->setTimezone($utc));
+        $dias = $intervalo->days;
+        if ($intervalo->h || $intervalo->i || $intervalo->s || $intervalo->f) {
+            $dias++;
         }
 
-        return $dias;
+        return $intervalo->invert ? -$dias : $dias;
     }
 }
