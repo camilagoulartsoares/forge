@@ -72,4 +72,9 @@ verificarIgual(500, \Forge\Http\atualizarTarefaHttp(
 verificarIgual(500, \Forge\Http\removerTarefaHttp(1, new \Forge\Painel\RemoverTarefa($repositorio))['status']);
 verificarIgual([], $repositorio->mutacoes);
 
+[, $servico] = painelComTarefa();
+$resposta = \Forge\Http\atualizarTarefaHttp(1, '{"0":true}', 'application/json', $servico);
+verificarIgual(422, $resposta['status']);
+verificarIgual('{"erro":"entrada_invalida","campos":{"0":"Campo nao permitido."}}', json_encode($resposta['corpo']));
+
 echo 'OK: controller HTTP de atualizacao parcial' . PHP_EOL;

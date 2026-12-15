@@ -42,7 +42,8 @@ function respostaErro(\Throwable $erro): array
         $corpo = ['erro' => 'remocao_nao_permitida'];
     } elseif ($erro instanceof \Forge\Painel\DadosInvalidos) {
         $status = 422;
-        $corpo = ['erro' => 'entrada_invalida', 'campos' => $erro->campos()];
+        $campos = $erro->campos();
+        $corpo = ['erro' => 'entrada_invalida', 'campos' => array_is_list($campos) ? (object) $campos : $campos];
     }
     return ['status' => $status, 'cabecalhos' => ['Content-Type' => 'application/json'], 'corpo' => $corpo];
 }
