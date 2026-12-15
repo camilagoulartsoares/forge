@@ -125,7 +125,7 @@ class ProcessTimeoutTests(unittest.TestCase):
         self.assertIs(deadline, error.exception)
         process.kill.assert_called_once()
 
-    def test_keyboard_interrupt_terminates_and_reaps_the_check(self):
+    def test_keyboard_interrupt_terminates_and_reaps_a_check_without_a_deadline(self):
         process = MagicMock()
         process.pid = 123
         process.wait.side_effect = [KeyboardInterrupt(), 0]
@@ -134,7 +134,8 @@ class ProcessTimeoutTests(unittest.TestCase):
         with patch('processes.subprocess.Popen') as popen, patch(target) as terminate:
             popen.return_value.__enter__.return_value = process
             with self.assertRaises(KeyboardInterrupt):
-                run_with_timeout(['check'], cwd='.', timeout=1)
+                run_with_timeout(['check'], cwd='.', timeout=None)
+        self.assertEqual(process.wait.call_args_list[0].kwargs, {'timeout': None})
         terminate.assert_called_once()
         self.assertEqual(2, process.wait.call_count)
 
