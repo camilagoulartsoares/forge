@@ -30,8 +30,11 @@ export function ordenarTarefas(tarefas, criterio = 'titulo', direcao = 'asc') {
   if (criterio === 'data') {
     for (const tarefa of itens) {
       const data = tarefa.criadaEm;
-      if (typeof data !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(data)
-        || !Number.isFinite(Date.parse(data)) || new Date(data).toISOString() !== data) {
+      if (typeof data !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(data)) {
+        throw new TypeError('Data deve usar UTC ISO valida com milissegundos.');
+      }
+      const instante = new Date(data);
+      if (!Number.isFinite(instante.getTime()) || instante.toISOString() !== data) {
         throw new TypeError('Data deve usar UTC ISO valida com milissegundos.');
       }
     }
