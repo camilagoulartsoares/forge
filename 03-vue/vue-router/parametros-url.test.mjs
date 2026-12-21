@@ -14,3 +14,13 @@ test('normaliza filtros ambiguos e preserva parametros repetidos sem mutar orige
   assert.equal(lerFiltroDaUrl(new URLSearchParams()), 'todas');
   assert.throws(() => atualizarFiltroDaUrl(origem, 'invalido'), RangeError);
 });
+
+test('limpar o filtro ignora estado herdado', () => {
+  const parametros = new URLSearchParams('estado=pendentes');
+  Object.prototype.estado = 'concluidas';
+  try {
+    assert.equal(atualizarFiltroDaUrl(parametros, 'todas').has('estado'), false);
+  } finally {
+    delete Object.prototype.estado;
+  }
+});

@@ -10,6 +10,6 @@ export function atualizarFiltroDaUrl(parametros, estado) {
   const query = atualizarFiltroDaRota({}, estado);
   const resultado = new URLSearchParams(parametros);
   resultado.delete('estado');
-  if (query.estado) resultado.set('estado', query.estado);
+  if (Object.hasOwn(query, 'estado')) resultado.set('estado', query.estado);
   return resultado;
 }
