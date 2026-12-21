@@ -5,8 +5,11 @@ import { identificadorValido } from './identificador.mjs';
 export function alterarConclusao(tarefas, id, concluida) {
   validarTarefas(tarefas);
   if (!identificadorValido(id) || typeof concluida !== 'boolean') throw new TypeError('Intencao invalida.');
-  const indice = tarefas.findIndex(tarefa => tarefa.id === id);
+  const indice = Array.prototype.findIndex.call(tarefas, tarefa => tarefa.id === id);
   if (indice < 0) throw new RangeError('Tarefa nao encontrada.');
   if (tarefas[indice].concluida === concluida) return tarefas;
-  return tarefas.map((tarefa, posicao) => posicao === indice ? { ...tarefa, concluida } : tarefa);
+  return Array.from({ length: tarefas.length }, (_, posicao) => {
+    const tarefa = tarefas[posicao];
+    return posicao === indice ? { ...tarefa, concluida } : tarefa;
+  });
 }

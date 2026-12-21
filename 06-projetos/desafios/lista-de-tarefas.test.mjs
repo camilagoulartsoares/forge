@@ -62,3 +62,15 @@ test('sequencias reproduziveis preservam imutabilidade, IDs e roundtrip entre op
   }
   assert.deepEqual([...executadas].sort(), [0, 1, 2, 3, 4]);
 });
+
+test('edicoes usam o id solicitado mesmo com metodos de lista personalizados', () => {
+  const lista = adicionarTarefa(adicionarTarefa([], 1, 'A'), 2, 'B');
+  lista.findIndex = () => 0;
+  lista.map = () => [];
+  for (const resultado of [concluirTarefa(lista, 2), alterarConclusao(lista, 2, true)]) {
+    assert.equal(resultado[0], lista[0]);
+    assert.equal(resultado[1].concluida, true);
+  }
+  assert.equal(renomearTarefa(lista, 2, 'C')[1].titulo, 'C');
+  assert.equal(lista[1].titulo, 'B');
+});
