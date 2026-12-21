@@ -88,3 +88,10 @@ test('ordena os indices proprios sem usar o iterador da origem', () => {
   delete tarefas[0];
   assert.throws(() => ordenarTarefas(tarefas), TypeError);
 });
+
+test('nao rele as chaves durante as comparacoes', () => {
+  let leituras = 0;
+  const primeira = { id: 5, get titulo() { return ++leituras === 1 ? 'A' : 'Z'; } };
+  assert.equal(ordenarTarefas([primeira, tarefas[0]])[0], primeira);
+  assert.equal(leituras, 1);
+});

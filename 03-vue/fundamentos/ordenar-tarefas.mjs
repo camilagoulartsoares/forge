@@ -19,20 +19,23 @@ export function ordenarTarefas(tarefas, criterio = 'titulo', direcao = 'asc') {
   const itens = [];
   for (let indice = 0; indice < tarefas.length; indice += 1) {
     const tarefa = Object.hasOwn(tarefas, indice) ? tarefas[indice] : null;
-    if (tarefa === null || typeof tarefa !== 'object' || !identificadorValido(tarefa.id)
-      || ids.has(tarefa.id) || (criterio === 'titulo' && typeof tarefa.titulo !== 'string')) {
+    const id = tarefa?.id;
+    if (typeof tarefa !== 'object' || !identificadorValido(id) || ids.has(id)) {
       throw new TypeError('Campos de ordenacao invalidos.');
     }
-    ids.add(tarefa.id);
-    itens.push(tarefa);
+    ids.add(id);
+    const titulo = criterio === 'titulo' ? tarefa.titulo : undefined;
+    if (criterio === 'titulo' && typeof titulo !== 'string') throw new TypeError('Campos de ordenacao invalidos.');
+    itens.push({ tarefa, id, titulo });
   }
 
   if (criterio === 'data') {
-    for (const tarefa of itens) {
-      const data = tarefa.criadaEm;
+    for (const item of itens) {
+      const data = item.tarefa.criadaEm;
       if (typeof data !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(data)) {
         throw new TypeError('Data deve usar UTC ISO valida com milissegundos.');
       }
+      item.criadaEm = data;
       const instante = new Date(data);
       if (!Number.isFinite(instante.getTime()) || instante.toISOString() !== data) {
         throw new TypeError('Data deve usar UTC ISO valida com milissegundos.');
@@ -40,5 +43,6 @@ export function ordenarTarefas(tarefas, criterio = 'titulo', direcao = 'asc') {
     }
   }
 
-  return itens.sort((a, b) => (direcao === 'desc' ? -1 : 1) * criterios[criterio](a, b) || a.id - b.id);
+  itens.sort((a, b) => (direcao === 'desc' ? -1 : 1) * criterios[criterio](a, b) || a.id - b.id);
+  return itens.map(item => item.tarefa);
 }
