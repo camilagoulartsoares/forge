@@ -34,3 +34,10 @@ test('rejeita estados de conclusao invalidos em vez de omitir tarefas silenciosa
   assert.throws(() => filtrarTarefas(new Array(1)), TypeError);
   assert.throws(() => filtrarTarefas({}), TypeError);
 });
+
+test('le a conclusao apenas uma vez por tarefa', () => {
+  let leituras = 0;
+  const tarefa = { get concluida() { return ++leituras === 1; } };
+  assert.equal(filtrarTarefas([tarefa], 'concluidas')[0], tarefa);
+  assert.equal(leituras, 1);
+});
