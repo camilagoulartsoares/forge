@@ -13,3 +13,12 @@ test('normaliza titulo e cria pendente sem alterar a lista', () => {
     assert.throws(() => adicionarTarefa(origem, id, titulo), TypeError);
   }
 });
+
+test('ignora iterador e busca personalizados ao incluir', () => {
+  const tarefa = { id: 1, titulo: 'A', concluida: false };
+  const lista = [tarefa];
+  lista[Symbol.iterator] = function* () {};
+  lista.some = () => false;
+  assert.throws(() => adicionarTarefa(lista, 1, 'B'), RangeError);
+  assert.equal(adicionarTarefa(lista, 2, 'B')[0], tarefa);
+});
