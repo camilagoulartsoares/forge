@@ -15,3 +15,10 @@ test('remove pelo id apos reordenacao, preservando referencias e origem', () => 
   assert.throws(() => removerTarefa(origem, '2'), TypeError);
   assert.throws(() => removerTarefa([a, a], 30), TypeError);
 });
+
+test('remocao preserva a origem mesmo quando slice devolve a propria lista', () => {
+  const lista = [{ id: 1, titulo: 'A', concluida: true }];
+  lista.slice = () => lista;
+  assert.deepEqual(removerTarefa(lista, 1), []);
+  assert.equal(lista.length, 1);
+});
