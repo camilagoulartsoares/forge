@@ -19,17 +19,7 @@ final class RemoverTarefa
 
     public function executar(int $id): void
     {
-        try {
-            $tarefa = $this->repositorio->buscar($id);
-        } catch (\Throwable $erro) {
-            throw new \RuntimeException('Falha ao consultar tarefas do painel.', 0, $erro);
-        }
-        if ($tarefa === null) {
-            throw new TarefaPainelNaoEncontrada('Tarefa do painel nao encontrada.');
-        }
-        if ($tarefa->id() !== $id) {
-            throw new \UnexpectedValueException('Repositorio retornou outra tarefa.');
-        }
+        $tarefa = exigirTarefaPainel($this->repositorio, $id);
         if (!$tarefa->concluida()) {
             throw new RemocaoNaoPermitida('Apenas tarefas concluidas podem ser removidas.');
         }

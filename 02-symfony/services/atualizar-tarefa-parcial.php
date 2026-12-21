@@ -18,17 +18,7 @@ final class AtualizarTarefaParcial
 
     public function executar(int $id, DadosAtualizacaoTarefa $dados): TarefaPainel
     {
-        try {
-            $tarefa = $this->repositorio->buscar($id);
-        } catch (\Throwable $erro) {
-            throw new \RuntimeException('Falha ao consultar tarefas do painel.', 0, $erro);
-        }
-        if ($tarefa === null) {
-            throw new TarefaPainelNaoEncontrada('Tarefa do painel nao encontrada.');
-        }
-        if ($tarefa->id() !== $id) {
-            throw new \UnexpectedValueException('Repositorio retornou outra tarefa.');
-        }
+        $tarefa = exigirTarefaPainel($this->repositorio, $id);
 
         $atualizada = $dados->aplicar($tarefa);
         try {

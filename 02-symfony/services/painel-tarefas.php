@@ -90,6 +90,23 @@ interface RepositorioPainel
     public function listarTodas(): array;
 }
 
+function exigirTarefaPainel(RepositorioPainel $repositorio, int $id): TarefaPainel
+{
+    try {
+        $tarefa = $repositorio->buscar($id);
+    } catch (\Throwable $erro) {
+        throw new \RuntimeException('Falha ao consultar tarefas do painel.', 0, $erro);
+    }
+    if ($tarefa === null) {
+        throw new TarefaPainelNaoEncontrada('Tarefa do painel nao encontrada.');
+    }
+    if ($tarefa->id() !== $id) {
+        throw new \UnexpectedValueException('Repositorio retornou outra tarefa.');
+    }
+
+    return $tarefa;
+}
+
 final class PainelEmMemoria implements RepositorioPainel
 {
     /** @var array<int, TarefaPainel> */
