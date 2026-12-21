@@ -4,7 +4,11 @@ import argparse
 import json
 import math
 from pathlib import Path
+import re
 import sys
+
+
+SURROGATE = re.compile(r"[\ud800-\udfff]")
 
 
 def unique_keys(pairs):
@@ -36,7 +40,7 @@ def finite_integer(value):
 
 
 def validate_unicode(value):
-    if any(0xD800 <= ord(char) <= 0xDFFF for char in value):
+    if SURROGATE.search(value):
         raise ValueError(f"unpaired Unicode surrogate: {ascii(value)}")
 
 
