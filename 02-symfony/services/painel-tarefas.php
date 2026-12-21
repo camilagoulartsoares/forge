@@ -22,10 +22,10 @@ final class TarefaPainelNaoEncontrada extends \OutOfBoundsException {}
 
 final class TarefaPainel
 {
-    private int $id;
-    private string $titulo;
-    private Prioridade $prioridade;
-    private bool $concluida;
+    private readonly int $id;
+    private readonly string $titulo;
+    private readonly Prioridade $prioridade;
+    private readonly bool $concluida;
 
     public function __construct(int $id, string $titulo, Prioridade $prioridade, bool $concluida = false)
     {
