@@ -53,14 +53,16 @@ export async function buscarTarefas(url, requisitar = globalThis.fetch, { signal
   const resposta = await aguardarComCancelamento(requisitar(url, { headers: { Accept: 'application/json' }, signal }), signal);
   signal?.throwIfAborted();
   const ok = resposta !== null && typeof resposta === 'object' ? resposta.ok : undefined;
+  signal?.throwIfAborted();
   if (typeof ok !== 'boolean') {
     throw new TypeError('Resposta HTTP invalida.');
   }
   if (!ok) {
-    throw new ErroHttp(resposta.status);
+    const status = resposta.status;
+    signal?.throwIfAborted();
+    throw new ErroHttp(status);
   }
 
-  signal?.throwIfAborted();
   const tarefas = await aguardarComCancelamento(resposta.json(), signal);
   signal?.throwIfAborted();
   return validarTarefas(tarefas);

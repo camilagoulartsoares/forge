@@ -148,3 +148,22 @@ test('usa o mesmo indicador HTTP na validacao e na decisao de ler o corpo', asyn
   await assert.rejects(buscarTarefas('/tarefas', async () => resposta), { name: 'ErroHttp', status: 503 });
   assert.equal(leituras, 1);
 });
+
+test('cancelamento durante a leitura de ok ou status prevalece sobre erro HTTP', async () => {
+  for (const campo of ['ok', 'status']) {
+    const controlador = new AbortController();
+    const resposta = {
+      get ok() {
+        if (campo === 'ok') controlador.abort();
+        return false;
+      },
+      get status() {
+        assert.equal(campo, 'status');
+        controlador.abort();
+        return 503;
+      },
+    };
+    await assert.rejects(buscarTarefas('/', async () => resposta, { signal: controlador.signal }),
+      { name: 'AbortError' });
+  }
+});
