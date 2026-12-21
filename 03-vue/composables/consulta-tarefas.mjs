@@ -12,7 +12,7 @@ function copiarContrato(tarefa) {
     }
     registro[campo] = descritor.value;
   }
-  return registro;
+  return Object.freeze(registro);
 }
 
 export function criarConsultaTarefas(buscar = buscarTarefas) {
@@ -71,7 +71,7 @@ export function criarConsultaTarefas(buscar = buscarTarefas) {
         const copias = Array.from({ length: dados.length }, (_, indice) => copiarContrato(dados[indice]));
         validarTarefas(copias);
         if (atual === versao && !controller.signal.aborted) {
-          publicar({ ...estado, dados: Object.freeze(copias.map(Object.freeze)) });
+          publicar({ ...estado, dados: Object.freeze(copias) });
         }
       }
     } catch (erro) {
