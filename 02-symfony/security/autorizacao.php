@@ -19,9 +19,12 @@ function filtrarTarefasAutorizadas(?int $usuarioAutenticado, array $tarefas): ar
     if (!identificadorValido($usuarioAutenticado)) {
         return [];
     }
-    return array_values(array_filter($tarefas, function ($tarefa) use ($usuarioAutenticado): bool {
-        return is_array($tarefa) && isset($tarefa['proprietarioId'])
-            && is_int($tarefa['proprietarioId'])
-            && podeAlterarTarefa($usuarioAutenticado, $tarefa['proprietarioId']);
-    }));
+    $autorizadas = [];
+    foreach ($tarefas as $tarefa) {
+        if (is_array($tarefa) && ($tarefa['proprietarioId'] ?? null) === $usuarioAutenticado) {
+            $autorizadas[] = $tarefa;
+        }
+    }
+
+    return $autorizadas;
 }
