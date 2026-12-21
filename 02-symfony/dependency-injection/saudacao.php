@@ -22,14 +22,10 @@ final class RelogioSistema implements Relogio
 
 final class Saudacao
 {
-    private Relogio $relogio;
-    private DateTimeZone $fuso;
-
-    public function __construct(Relogio $relogio, DateTimeZone $fuso)
-    {
-        $this->relogio = $relogio;
-        $this->fuso = $fuso;
-    }
+    public function __construct(
+        private readonly Relogio $relogio,
+        private readonly DateTimeZone $fuso
+    ) {}
 
     public function mensagem(): string
     {
