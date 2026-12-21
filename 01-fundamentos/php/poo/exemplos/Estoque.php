@@ -25,9 +25,7 @@ final class Estoque
             throw new InvalidArgumentException('Quantidade deve ser positiva.');
         }
 
-        if ($quantidade > $this->saldo) {
-            throw new UnderflowException('Saldo insuficiente.');
-        }
+        $this->exigirSaldo($quantidade);
 
         $this->saldo -= $quantidade;
     }
@@ -37,15 +35,20 @@ final class Estoque
         if ($destino === $this || $quantidade <= 0) {
             throw new InvalidArgumentException('Destino distinto e quantidade positiva sao obrigatorios.');
         }
-        if ($quantidade > $this->saldo) {
-            throw new UnderflowException('Saldo insuficiente.');
-        }
+        $this->exigirSaldo($quantidade);
         if ($quantidade > PHP_INT_MAX - $destino->saldo) {
             throw new OverflowException('Saldo do destino excederia o limite.');
         }
 
         $this->saldo -= $quantidade;
         $destino->saldo += $quantidade;
+    }
+
+    private function exigirSaldo(int $quantidade): void
+    {
+        if ($quantidade > $this->saldo) {
+            throw new UnderflowException('Saldo insuficiente.');
+        }
     }
 
     public function saldo(): int
