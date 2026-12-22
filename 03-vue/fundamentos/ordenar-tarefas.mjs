@@ -43,6 +43,11 @@ export function ordenarTarefas(tarefas, criterio = 'titulo', direcao = 'asc') {
     }
   }
 
-  itens.sort((a, b) => (direcao === 'desc' ? -1 : 1) * criterios[criterio](a, b) || a.id - b.id);
+  itens.sort((a, b) => {
+    const resultado = criterio === 'data'
+      ? (a.criadaEm < b.criadaEm ? -1 : a.criadaEm > b.criadaEm ? 1 : 0)
+      : criterios[criterio](a, b);
+    return (direcao === 'desc' ? -1 : 1) * resultado || a.id - b.id;
+  });
   return itens.map(item => item.tarefa);
 }

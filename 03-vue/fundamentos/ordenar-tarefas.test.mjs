@@ -89,6 +89,13 @@ test('ordena os indices proprios sem usar o iterador da origem', () => {
   assert.throws(() => ordenarTarefas(tarefas), TypeError);
 });
 
+test('le cada data uma vez antes de ordenar', () => {
+  let leituras = 0;
+  const tarefa = { id: 1, get criadaEm() { leituras += 1; return '2026-01-01T00:00:00.000Z'; } };
+  ordenarTarefas([tarefa, tarefas[0]], 'data');
+  assert.equal(leituras, 1);
+});
+
 test('nao rele as chaves durante as comparacoes', () => {
   let leituras = 0;
   const primeira = { id: 5, get titulo() { return ++leituras === 1 ? 'A' : 'Z'; } };
