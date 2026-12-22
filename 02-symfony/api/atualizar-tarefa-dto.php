@@ -43,7 +43,7 @@ final class DadosAtualizacaoTarefa
     {
         $campos = [];
         foreach ($dados as $campo => $_valor) {
-            if ($campo !== 'titulo' && $campo !== 'prioridade') {
+            if (!is_string($campo) || ($campo !== 'titulo' && $campo !== 'prioridade')) {
                 $campos[(string) $campo] = 'Campo nao permitido.';
             }
         }

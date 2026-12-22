@@ -55,4 +55,8 @@ verificarExcecao(DadosInvalidos::class, function (): void {
     DadosAtualizacaoTarefa::fromArray(['concluida' => true]);
 });
 
+verificarExcecao(DadosInvalidos::class, function (): void {
+    DadosAtualizacaoTarefa::fromArray([0 => 'campo']);
+});
+
 echo 'OK: atualizar-tarefa-dto' . PHP_EOL;
