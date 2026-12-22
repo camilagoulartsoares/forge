@@ -19,7 +19,8 @@ foreach ([['{', 'application/json', 400], ['{}', 'application/json', 422], ['{}'
     verificarIgual($status, Forge\Http\criarTarefaHttp($json, $tipo, $criar)['status']);
 }
 verificarIgual(1, count($chamadas));
-foreach ([null, ['id' => 0], ['id' => 1, 'titulo' => ' Valida ', 'concluida' => false]] as $invalida) {
+foreach ([null, ['id' => 0], ['id' => 1, 'titulo' => ' Valida ', 'concluida' => false],
+    ['id' => 1, 'titulo' => 'Valida']] as $invalida) {
     verificarIgual(500, Forge\Http\criarTarefaHttp('{"titulo":"Valida"}', 'application/json', function () use ($invalida) { return $invalida; })['status']);
 }
 verificarIgual(['erro' => 'erro_interno'], Forge\Http\criarTarefaHttp('{"titulo":"Valida"}', 'application/json', function () {

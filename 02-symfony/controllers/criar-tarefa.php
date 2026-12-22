@@ -20,7 +20,7 @@ function criarTarefaHttp(string $corpo, string $tipo, callable $criar): array
         $titulo = \Forge\Tarefas\validarTitulo(is_array($tarefa) ? ($tarefa['titulo'] ?? null) : null);
         if (!is_array($tarefa) || !\Forge\Identidade\identificadorValido($tarefa['id'] ?? null)
             || !$titulo['valido'] || $tarefa['titulo'] !== $titulo['titulo']
-            || ($tarefa['concluida'] ?? null) !== false) {
+            || !array_key_exists('concluida', $tarefa) || $tarefa['concluida'] !== false) {
             throw new \UnexpectedValueException('Servico retornou uma criacao invalida.');
         }
         return ['status' => 201,
