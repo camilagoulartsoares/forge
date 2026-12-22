@@ -7,13 +7,14 @@ export function filtrarTarefas(tarefas, estado = 'todas') {
 
   if (!Array.isArray(tarefas)) throw new TypeError('Lista de tarefas invalida.');
   const filtradas = [];
+  const incluirConcluidas = estado === 'todas' || estado === 'concluidas';
   for (let indice = 0; indice < tarefas.length; indice += 1) {
     const tarefa = Object.hasOwn(tarefas, indice) ? tarefas[indice] : null;
     const concluida = tarefa?.concluida;
     if (typeof concluida !== 'boolean') {
       throw new TypeError('Estado de conclusao invalido.');
     }
-    if (estado === 'todas' || concluida === (estado === 'concluidas')) filtradas.push(tarefa);
+    if (incluirConcluidas ? (estado === 'todas' || concluida) : !concluida) filtradas.push(tarefa);
   }
   return filtradas;
 }
