@@ -52,4 +52,9 @@ verificarIgual(422, $resposta['status']);
 
 verificarIgual(422, \Forge\Http\buscarTarefasHttp(['prioridade' => []], servicoDeBusca())['status']);
 
+verificarIgual(422, \Forge\Http\buscarTarefasHttp(['extra' => 'valor'], servicoDeBusca())['status']);
+$resposta = \Forge\Http\buscarTarefasHttp([0 => 'valor'], servicoDeBusca());
+verificarIgual(422, $resposta['status']);
+verificarIgual(['parametro_0' => 'Campo nao permitido.'], $resposta['corpo']['campos']);
+
 echo 'OK: controller HTTP de busca por criterio' . PHP_EOL;

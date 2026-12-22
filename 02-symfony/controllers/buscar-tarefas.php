@@ -10,6 +10,12 @@ require_once __DIR__ . '/../services/buscar-tarefas-por-criterio.php';
 
 function criterioDaConsulta(array $consulta): \Forge\Painel\CriterioBusca
 {
+    foreach (array_keys($consulta) as $campo) {
+        if (!is_string($campo) || !in_array($campo, ['prioridade', 'concluida', 'texto'], true)) {
+            $nome = is_string($campo) ? $campo : 'parametro_' . $campo;
+            throw new EntradaInvalida([$nome => 'Campo nao permitido.']);
+        }
+    }
     $prioridade = null;
     if (array_key_exists('prioridade', $consulta)) {
         $valor = $consulta['prioridade'];
