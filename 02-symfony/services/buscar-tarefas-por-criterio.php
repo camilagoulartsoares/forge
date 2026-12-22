@@ -14,8 +14,8 @@ final class CriterioBusca
 
     public function __construct(?Prioridade $prioridade = null, ?bool $concluida = null, ?string $texto = null)
     {
-        if ($texto !== null && trim($texto) === '') {
-            throw new \InvalidArgumentException('Texto de busca, quando informado, nao pode ser vazio.');
+        if ($texto !== null && (trim($texto) === '' || preg_match('//u', $texto) !== 1)) {
+            throw new \InvalidArgumentException('Texto de busca deve ser UTF-8 valido e nao pode ser vazio.');
         }
         $this->prioridade = $prioridade;
         $this->concluida = $concluida;
