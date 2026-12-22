@@ -7,6 +7,7 @@ export function paginarTarefas(tarefas, { pagina = 1, tamanho = 20, ...filtros }
   }
   const selecao = selecionarTarefas(tarefas, filtros);
   const paginas = Math.ceil(selecao.encontradas / tamanho);
-  const itens = selecao.itens.slice((pagina - 1) * tamanho, pagina * tamanho);
+  const inicio = (pagina - 1) * tamanho;
+  const itens = inicio >= selecao.encontradas ? [] : selecao.itens.slice(inicio, inicio + tamanho);
   return { ...selecao, itens, pagina, tamanho, paginas };
 }

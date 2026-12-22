@@ -14,6 +14,12 @@ test('pagina depois de filtrar e informa totais e ultima pagina parcial', () => 
   assert.deepEqual(paginarTarefas(tarefas, { pagina: Number.MAX_SAFE_INTEGER }).itens, []);
   assert.equal(paginarTarefas([]).paginas, 0);
 });
+test('pagina distante evita overflow ao calcular o limite da fatia', () => {
+  const resultado = paginarTarefas(tarefas, { pagina: Number.MAX_SAFE_INTEGER, tamanho: 100 });
+  assert.deepEqual(resultado.itens, []);
+  assert.equal(resultado.pagina, Number.MAX_SAFE_INTEGER);
+});
+
 test('rejeita limites invalidos sem coercao', () => {
   for (const pagina of [0, -1, 1.5, '1', Infinity]) assert.throws(() => paginarTarefas([], { pagina }), RangeError);
   for (const tamanho of [0, 101, 1.5, '20', NaN]) assert.throws(() => paginarTarefas([], { tamanho }), RangeError);
