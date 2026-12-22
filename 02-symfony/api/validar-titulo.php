@@ -9,6 +9,9 @@ function validarTitulo($valor): array
     if (!is_string($valor)) {
         return ['valido' => false, 'erro' => 'Informe um titulo textual.'];
     }
+    if (strlen($valor) > 360) {
+        return ['valido' => false, 'erro' => 'Titulo deve ter ate 120 unidades UTF-16.'];
+    }
     if (preg_match('//u', $valor) !== 1) {
         return ['valido' => false, 'erro' => 'Titulo deve usar UTF-8 valido.'];
     }

@@ -17,6 +17,7 @@ verificarIgual(true, validarTitulo("\u{0085}")['valido']);
 verificarIgual(true, validarTitulo(str_repeat("\u{4E00}", 120))['valido']);
 verificarIgual(false, validarTitulo(str_repeat("\u{4E00}", 121))['valido']);
 verificarIgual(false, validarTitulo(str_repeat('a', 1000000))['valido']);
+verificarIgual(false, validarTitulo(str_repeat("\xFF", 1000000))['valido']);
 $casos = json_decode(file_get_contents(__DIR__ . '/../../01-fundamentos/php/testes-automatizados/exemplos/casos-titulo.json'), true, 512, JSON_THROW_ON_ERROR);
 foreach ($casos as $caso) {
     $resultado = validarTitulo($caso['entrada']);
