@@ -19,6 +19,9 @@ export function decodificarJson(texto) {
       while (proximo < texto.length && ' \t\r\n'.includes(texto[proximo])) proximo += 1;
       if (texto[proximo] === ':') {
         const chave = JSON.parse(texto.slice(inicio, posicao + 1));
+        if (/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/u.test(chave)) {
+          throw new SyntaxError('Surrogate Unicode isolado.');
+        }
         if (chave.startsWith('\0')) throw new SyntaxError('Chave JSON iniciada por NUL.');
         if (chaves.has(chave)) throw new SyntaxError('Chave JSON duplicada.');
         chaves.add(chave);

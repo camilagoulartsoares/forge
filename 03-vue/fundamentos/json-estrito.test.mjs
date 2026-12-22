@@ -10,6 +10,8 @@ test('valida nomes por objeto sem confundir caracteres estruturais dentro de str
   }
   const texto = '\\'.repeat(10000) + '"{:}';
   assert.equal(decodificarJson(JSON.stringify({ texto })).texto, texto);
+  assert.throws(() => decodificarJson('{"\\ud800":1}'), SyntaxError);
+  assert.throws(() => decodificarJson('{"\\udfff":1}'), SyntaxError);
   assert.equal(decodificarJson('"\\ud83d\\ude00"'), '\u{1F600}');
 });
 
