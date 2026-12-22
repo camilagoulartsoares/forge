@@ -9,8 +9,7 @@ export function renomearTarefa(tarefas, id, titulo) {
   const indice = Array.prototype.findIndex.call(tarefas, tarefa => tarefa.id === id);
   if (indice < 0) throw new RangeError('Tarefa nao encontrada.');
   if (tarefas[indice].titulo === validacao.titulo) return tarefas;
-  return Array.from({ length: tarefas.length }, (_, posicao) => {
-    const tarefa = tarefas[posicao];
-    return posicao === indice ? { ...tarefa, titulo: validacao.titulo } : tarefa;
-  });
+  const resultado = Array.from({ length: tarefas.length }, (_, posicao) => tarefas[posicao]);
+  resultado[indice] = { ...resultado[indice], titulo: validacao.titulo };
+  return resultado;
 }
