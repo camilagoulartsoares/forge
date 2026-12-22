@@ -50,4 +50,6 @@ verificarIgual(422, $resposta['status']);
 $resposta = \Forge\Http\buscarTarefasHttp(['texto' => '   '], servicoDeBusca());
 verificarIgual(422, $resposta['status']);
 
+verificarIgual(422, \Forge\Http\buscarTarefasHttp(['prioridade' => []], servicoDeBusca())['status']);
+
 echo 'OK: controller HTTP de busca por criterio' . PHP_EOL;

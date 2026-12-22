@@ -12,7 +12,8 @@ function criterioDaConsulta(array $consulta): \Forge\Painel\CriterioBusca
 {
     $prioridade = null;
     if (array_key_exists('prioridade', $consulta)) {
-        $prioridade = \Forge\Painel\Prioridade::tryFrom((string) $consulta['prioridade']);
+        $valor = $consulta['prioridade'];
+        $prioridade = is_string($valor) ? \Forge\Painel\Prioridade::tryFrom($valor) : null;
         if ($prioridade === null) {
             throw new EntradaInvalida(['prioridade' => 'Prioridade deve ser baixa, media ou alta.']);
         }
