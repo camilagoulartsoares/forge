@@ -14,7 +14,7 @@ final class Pedido
 
     public function __construct(string $id, array $itens)
     {
-        if (preg_match('//u', $id) !== 1 || $itens === []) {
+        if (preg_match('//u', $id) !== 1 || $itens === [] || str_contains($id, "\0")) {
             throw new InvalidArgumentException('Pedido exige identificador e itens.');
         }
         $id = trim($id);

@@ -49,6 +49,9 @@ verificarExcecao(InvalidArgumentException::class, function () use ($caso, $itens
     $caso->executar('   ', $itens);
 });
 verificarIgual(0, $spy->gravacoes);
+verificarExcecao(InvalidArgumentException::class, function () use ($caso, $itens): void {
+    $caso->executar("\0pedido", $itens);
+});
 verificarExcecao(RuntimeException::class, function () use ($caso, $itens): void {
     $caso->executar('B', $itens);
 });
