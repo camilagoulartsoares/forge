@@ -8,7 +8,11 @@ export function alterarConclusao(tarefas, id, concluida) {
   const indice = Array.prototype.findIndex.call(tarefas, tarefa => tarefa.id === id);
   if (indice < 0) throw new RangeError('Tarefa nao encontrada.');
   if (tarefas[indice].concluida === concluida) return tarefas;
-  const resultado = Array.from({ length: tarefas.length }, (_, posicao) => tarefas[posicao]);
-  resultado[indice] = { ...resultado[indice], concluida };
+  const resultado = new Array(tarefas.length);
+  for (let posicao = 0; posicao < tarefas.length; posicao += 1) {
+    resultado[posicao] = posicao === indice
+      ? { ...tarefas[posicao], concluida }
+      : tarefas[posicao];
+  }
   return resultado;
 }
