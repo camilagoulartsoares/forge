@@ -44,6 +44,13 @@ test('nao executa getters de campos obrigatorios durante a validacao', () => {
   }
 });
 
+test('valida valores dos descritores sem executar traps de leitura da tarefa', () => {
+  const tarefa = new Proxy({ id: 1, titulo: 'A', concluida: false }, {
+    get() { throw new Error('Nao ler propriedades diretamente'); },
+  });
+  assert.equal(validarTarefas([tarefa])[0], tarefa);
+});
+
 test('valida indices reais sem confiar em iterador ou getter do array', () => {
   const valida = { id: 1, titulo: 'A', concluida: false };
   const mentirosa = [null];
