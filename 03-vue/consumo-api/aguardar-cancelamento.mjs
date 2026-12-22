@@ -7,6 +7,7 @@ export async function aguardarComCancelamento(promessa, signal) {
     if (signal.aborted) cancelar();
   });
   try {
+    if (signal.aborted) cancelar();
     return await Promise.race([cancelamento, promessa]);
   } finally {
     signal.removeEventListener('abort', cancelar);

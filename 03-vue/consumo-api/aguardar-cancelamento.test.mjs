@@ -27,6 +27,16 @@ test('abort libera ouvinte e absorve rejeicao tardia da fonte', async () => {
   await new Promise(setImmediate);
 });
 
+test('abort durante registro do listener interrompe antes de aguardar a fonte', async () => {
+  const motivo = new Error('Abortado ao registrar');
+  const signal = {
+    aborted: false, reason: motivo,
+    addEventListener() { this.aborted = true; },
+    removeEventListener() {},
+  };
+  await assert.rejects(aguardarComCancelamento(new Promise(() => {}), signal), erro => erro === motivo);
+});
+
 test('sinal previamente abortado preserva motivo e nao deixa listener', async () => {
   const signal = AbortSignal.abort(new Error('Cancelado'));
   await assert.rejects(aguardarComCancelamento(new Promise(() => {}), signal), erro => erro === signal.reason);
