@@ -7,12 +7,10 @@ export function adicionarTarefa(tarefas, id, titulo) {
   validarTarefas(tarefas);
   const resultado = validarTitulo(titulo);
   if (!identificadorValido(id) || !resultado.valido) throw new TypeError('Nova tarefa invalida.');
-  const novas = [];
   for (let indice = 0; indice < tarefas.length; indice += 1) {
-    const tarefa = tarefas[indice];
-    if (tarefa.id === id) throw new RangeError('Identificador duplicado.');
-    novas.push(tarefa);
+    if (tarefas[indice].id === id) throw new RangeError('Identificador duplicado.');
   }
-  novas.push({ id, titulo: resultado.titulo, concluida: false });
+  const novas = Array.from({ length: tarefas.length + 1 }, (_, indice) =>
+    indice < tarefas.length ? tarefas[indice] : { id, titulo: resultado.titulo, concluida: false });
   return novas;
 }
