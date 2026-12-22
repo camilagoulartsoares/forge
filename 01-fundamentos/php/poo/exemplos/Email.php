@@ -11,7 +11,8 @@ final class Email
         $normalizado = trim($valor, " \t\n\r\v");
         if ($normalizado === ''
             || strlen($normalizado) > 254
-            || preg_match('/\A[^@\s\p{Cc}]+@[^@\s\p{Cc}]+\.[^@\s\p{Cc}]+\z/u', $normalizado) !== 1) {
+            || preg_match('/\A[^@\s\p{Cc}]+@[^@\s\p{Cc}]+\.[^@\s\p{Cc}]+\z/u', $normalizado) !== 1
+            || str_contains($normalizado, "\0")) {
             throw new InvalidArgumentException('Email invalido.');
         }
         [$local, $dominio] = explode('@', $normalizado);
