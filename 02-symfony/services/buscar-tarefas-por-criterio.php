@@ -55,9 +55,13 @@ final class BuscarTarefasPorCriterio
     /** @return list<TarefaPainel> */
     public function executar(CriterioBusca $criterio): array
     {
-        return array_values(array_filter(
-            $this->repositorio->listarTodas(),
-            static fn (TarefaPainel $tarefa): bool => $criterio->combina($tarefa)
-        ));
+        $encontradas = [];
+        foreach ($this->repositorio->listarTodas() as $tarefa) {
+            if ($criterio->combina($tarefa)) {
+                $encontradas[] = $tarefa;
+            }
+        }
+
+        return $encontradas;
     }
 }
