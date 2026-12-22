@@ -36,7 +36,8 @@ function criterioDaConsulta(array $consulta): \Forge\Painel\CriterioBusca
 
     $texto = null;
     if (array_key_exists('texto', $consulta)) {
-        if (!is_string($consulta['texto']) || trim($consulta['texto']) === '') {
+        if (!is_string($consulta['texto']) || trim($consulta['texto']) === ''
+            || preg_match('//u', $consulta['texto']) !== 1) {
             throw new EntradaInvalida(['texto' => 'Texto de busca nao pode ser vazio.']);
         }
         $texto = $consulta['texto'];
