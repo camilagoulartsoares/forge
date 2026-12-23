@@ -16,6 +16,7 @@ function copiarContrato(tarefa) {
 }
 
 export function criarConsultaTarefas(buscar = buscarTarefas) {
+  if (typeof buscar !== 'function') throw new TypeError('Fonte de tarefas deve ser uma funcao.');
   let estado = Object.freeze({ dados: Object.freeze([]), erro: null, carregando: false });
   let versao = 0;
   let controlador;

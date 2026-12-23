@@ -2,6 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { criarConsultaTarefas } from './consulta-tarefas.mjs';
 
+test('rejeita fonte de dados invalida ao criar a consulta', () => {
+  for (const fonte of [null, {}, 'buscar']) {
+    assert.throws(() => criarConsultaTarefas(fonte), TypeError);
+  }
+});
+
 test('cancelamento sem carregamento preserva snapshot e nao realimenta assinantes', async () => {
   const consulta = criarConsultaTarefas(async () => []);
   let notificacoes = 0;
