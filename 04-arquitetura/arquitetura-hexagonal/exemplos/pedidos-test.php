@@ -114,5 +114,10 @@ $distintos = new Pedido('dois', [
     ['codigo' => 'Caderno', 'quantidade' => 2],
 ]);
 verificarIgual(['Livro', 'Caderno'], array_column($distintos->itens(), 'codigo'));
+$codigosNumericos = new Pedido('codigos-numericos', [
+    ['codigo' => '0', 'quantidade' => 1],
+    ['codigo' => '-0', 'quantidade' => 1],
+]);
+verificarIgual(['0', '-0'], array_column($codigosNumericos->itens(), 'codigo'));
 $unicode = new Pedido("pedido-\xf0\x9f\x98\x80", [['codigo' => "Caf\xc3\xa9", 'quantidade' => 1]]);
 verificarIgual("Caf\xc3\xa9", $unicode->itens()[0]['codigo']);

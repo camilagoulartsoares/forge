@@ -37,10 +37,11 @@ final class Pedido
                 || !is_int($item['quantidade']) || $item['quantidade'] <= 0) {
                 throw new InvalidArgumentException('Item invalido.');
             }
-            if (isset($codigos[$codigo])) {
+            $chaveCodigo = 'codigo:' . $codigo;
+            if (isset($codigos[$chaveCodigo])) {
                 throw new InvalidArgumentException('Item duplicado.');
             }
-            $codigos[$codigo] = true;
+            $codigos[$chaveCodigo] = true;
             $normalizados[] = ['codigo' => $codigo, 'quantidade' => $item['quantidade']];
         }
         $this->id = $id;
