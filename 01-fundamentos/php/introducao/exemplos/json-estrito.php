@@ -27,8 +27,9 @@ function decodificarJson(string $texto)
             if ($proximo < $tamanho && $texto[$proximo] === ':') {
                 $chave = json_decode(substr($texto, $inicio, $posicao - $inicio + 1), false, 512, JSON_THROW_ON_ERROR);
                 $nivel = count($pilha) - 1;
-                if (isset($pilha[$nivel][$chave])) throw new \JsonException('Chave JSON duplicada.');
-                $pilha[$nivel][$chave] = true;
+                $chaveNormalizada = 'chave:' . $chave;
+                if (isset($pilha[$nivel][$chaveNormalizada])) throw new \JsonException('Chave JSON duplicada.');
+                $pilha[$nivel][$chaveNormalizada] = true;
             }
         }
     }

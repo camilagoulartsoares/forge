@@ -14,6 +14,7 @@ verificarIgual(2, count(decodificarJson('[{"id":1},{"id":2}]')));
 verificarIgual('brace } and colon :', decodificarJson('{"texto":"brace } and colon :"}')->texto);
 verificarIgual('quote " and slash \\', decodificarJson('{"texto":"quote \" and slash \\\\"}')->texto);
 verificarIgual(2, count((array) decodificarJson('{"a":1,"A":2}')));
+verificarIgual(2, count((array) decodificarJson('{"0":1,"-0":2}')));
 verificarIgual(null, decodificarJson('null'));
 verificarExcecao(JsonException::class, function () { decodificarJson('{'); });
 echo "OK: JSON estrito sem chaves ambiguas\n";
