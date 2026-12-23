@@ -35,6 +35,11 @@
     "valido": true
   },
   {
+    "nome": "chaves numericas textuais distintas",
+    "texto": "{\"0\":true,\"-0\":false}",
+    "valido": true
+  },
+  {
     "nome": "nomes especiais",
     "texto": "{\"__proto__\":1,\"constructor\":2}",
     "valido": true
