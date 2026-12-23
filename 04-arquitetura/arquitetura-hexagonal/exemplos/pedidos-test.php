@@ -40,7 +40,8 @@ $spy = new class implements ArmazenamentoPedidos {
 };
 $caso = new RegistrarPedido($spy);
 foreach ([[], [['codigo' => '', 'quantidade' => 1]], [['codigo' => 'A', 'quantidade' => 0]],
-    [['codigo' => 'A', 'quantidade' => -1]], [['codigo' => 'A', 'quantidade' => '1']], [null]] as $invalidos) {
+    [['codigo' => 'A', 'quantidade' => -1]], [['codigo' => 'A', 'quantidade' => '1']],
+    [['codigo' => 'A', 'quantidade' => 1, 'preco' => 9]], [null]] as $invalidos) {
     verificarExcecao(InvalidArgumentException::class, function () use ($caso, $invalidos): void {
         $caso->executar('B', $invalidos);
     });

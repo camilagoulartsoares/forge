@@ -28,7 +28,8 @@ final class Pedido
             if ($indice !== count($normalizados)) {
                 throw new InvalidArgumentException('Pedido exige identificador e itens.');
             }
-            if (!is_array($item) || !isset($item['codigo'], $item['quantidade'])
+            if (!is_array($item) || array_diff(array_keys($item), ['codigo', 'quantidade']) !== []
+                || !isset($item['codigo'], $item['quantidade'])
                 || !is_string($item['codigo']) || preg_match('//u', $item['codigo']) !== 1) {
                 throw new InvalidArgumentException('Item invalido.');
             }
