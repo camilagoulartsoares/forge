@@ -12,7 +12,9 @@ function criterioDaConsulta(array $consulta): \Forge\Painel\CriterioBusca
 {
     foreach (array_keys($consulta) as $campo) {
         if (!is_string($campo) || !in_array($campo, ['prioridade', 'concluida', 'texto'], true)) {
-            $nome = is_string($campo) ? $campo : 'parametro_' . $campo;
+            $nome = !is_string($campo) ? 'parametro_' . $campo
+                : (trim($campo) !== '' && preg_match('//u', $campo) === 1 && preg_match('/\p{Cc}/u', $campo) !== 1
+                    ? $campo : 'parametro_invalido');
             throw new EntradaInvalida([$nome => 'Campo nao permitido.']);
         }
     }
