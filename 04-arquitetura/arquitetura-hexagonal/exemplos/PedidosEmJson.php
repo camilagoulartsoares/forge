@@ -29,17 +29,18 @@ final class PedidosEmJson implements ArmazenamentoPedidos
 
     public function buscar(string $id): ?Pedido
     {
-        return $this->comLock(function () use ($id) { return $this->ler()[$id] ?? null; }, LOCK_SH);
+        return $this->comLock(function () use ($id) { return $this->ler()['pedido:' . $id] ?? null; }, LOCK_SH);
     }
 
     public function salvar(Pedido $pedido): void
     {
         $this->comLock(function () use ($pedido) {
             $pedidos = $this->ler();
-            if (isset($pedidos[$pedido->id()])) {
+            $chave = 'pedido:' . $pedido->id();
+            if (isset($pedidos[$chave])) {
                 throw new \DomainException('Pedido ja existe.');
             }
-            $pedidos[$pedido->id()] = $pedido;
+            $pedidos[$chave] = $pedido;
             $registros = [];
             foreach ($pedidos as $item) {
                 $registros[] = ['id' => $item->id(), 'itens' => $item->itens()];
@@ -114,10 +115,10 @@ final class PedidosEmJson implements ArmazenamentoPedidos
             $pedido = new Pedido($registro->id, $itens);
             if ($pedido->id() !== $registro->id
                 || array_column($pedido->itens(), 'codigo') !== array_column($itens, 'codigo')
-                || isset($pedidos[$pedido->id()])) {
+                || isset($pedidos['pedido:' . $pedido->id()])) {
                 throw new \UnexpectedValueException('Pedido persistido nao canonico ou duplicado.');
             }
-            $pedidos[$pedido->id()] = $pedido;
+            $pedidos['pedido:' . $pedido->id()] = $pedido;
         }
         return $pedidos;
     }

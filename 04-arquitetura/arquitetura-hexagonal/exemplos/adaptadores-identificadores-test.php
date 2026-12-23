@@ -10,7 +10,7 @@ $diretorio = sys_get_temp_dir() . '/forge-id-' . bin2hex(random_bytes(8));
 if (!mkdir($diretorio)) throw new RuntimeException('Falha ao preparar teste.');
 try {
     $adaptadores = [new Forge\Pedidos\PedidosEmMemoria(), new Forge\Pedidos\PedidosEmJson($diretorio . '/store.json')];
-    $ids = ['1', '01', '1e0', '9007199254740993', '__proto__', '../apenas-id', "pedido-\xf0\x9f\x98\x80"];
+    $ids = ['1', '01', '0', '-0', '1e0', '9007199254740993', '__proto__', '../apenas-id', "pedido-\xf0\x9f\x98\x80"];
     foreach ($adaptadores as $repositorio) {
         foreach ($ids as $indice => $id) {
             $repositorio->salvar(new Forge\Pedidos\Pedido($id, [['codigo' => 'Produto', 'quantidade' => $indice + 1]]));
