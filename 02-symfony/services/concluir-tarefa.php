@@ -22,9 +22,9 @@ final class TarefaNaoEncontrada extends OutOfBoundsException {}
 
 final class Tarefa
 {
-    private int $id;
-    private bool $concluida;
-    private ?int $proprietario;
+    private readonly int $id;
+    private readonly bool $concluida;
+    private readonly ?int $proprietario;
 
     public function __construct(int $id, bool $concluida = false, ?int $proprietario = null)
     {

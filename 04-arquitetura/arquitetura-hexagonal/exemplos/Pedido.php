@@ -9,8 +9,8 @@ use InvalidArgumentException;
 
 final class Pedido
 {
-    private string $id;
-    private array $itens;
+    private readonly string $id;
+    private readonly array $itens;
 
     public function __construct(string $id, array $itens)
     {
