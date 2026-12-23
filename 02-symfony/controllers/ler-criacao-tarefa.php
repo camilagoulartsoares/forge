@@ -50,7 +50,7 @@ function lerObjetoJson(string $corpo, string $tipo): \stdClass
         $separador = strpos($parametro, '=');
         $nome = strtolower(trim($separador === false ? $parametro : substr($parametro, 0, $separador)));
         if ($nome !== 'charset') continue;
-        if ($charsetInformado || !preg_match('/\Acharset\s*=\s*(?:"(?<quoted>[^"]*)"|(?<plain>[^"\s]+))\z/i', trim($parametro), $partes)
+        if ($charsetInformado || !preg_match('/\Acharset\s*=\s*(?:"(?<quoted>[^"]*)"|(?<plain>[^"\s]+))\z/i', trim($parametro), $partes, PREG_UNMATCHED_AS_NULL)
             || strtolower($partes['quoted'] ?? $partes['plain'] ?? '') !== 'utf-8') {
             throw new TipoConteudoNaoSuportado('Esperado application/json com charset UTF-8.');
         }
