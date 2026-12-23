@@ -18,7 +18,7 @@ final class Pedido
             throw new InvalidArgumentException('Pedido exige identificador e itens.');
         }
         $id = trim($id);
-        if ($id === '' || preg_match('/[\x00-\x1F\x7F]/', $id) === 1) {
+        if ($id === '' || preg_match('/\p{Cc}/u', $id) === 1) {
             throw new InvalidArgumentException('Pedido exige identificador e itens.');
         }
 
@@ -33,7 +33,7 @@ final class Pedido
                 throw new InvalidArgumentException('Item invalido.');
             }
             $codigo = trim($item['codigo']);
-            if ($codigo === '' || preg_match('/[\x00-\x1F\x7F]/', $codigo) === 1
+            if ($codigo === '' || preg_match('/\p{Cc}/u', $codigo) === 1
                 || !is_int($item['quantidade']) || $item['quantidade'] <= 0) {
                 throw new InvalidArgumentException('Item invalido.');
             }

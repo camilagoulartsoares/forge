@@ -94,6 +94,8 @@ verificarIgual(1, $spy->gravacoes);
 foreach ([['bad' . "\xff", [['codigo' => 'A', 'quantidade' => 1]]],
     ['utf8', [['codigo' => "\xc0\xaf", 'quantidade' => 1]]],
     ["id\ncom\nquebra", [['codigo' => 'A', 'quantidade' => 1]]],
+    ["id\xc2\x85controle", [['codigo' => 'A', 'quantidade' => 1]]],
+    ['utf8', [['codigo' => "A\xc2\x85B", 'quantidade' => 1]]],
     ['utf8', [['codigo' => "A\tB", 'quantidade' => 1]]]] as [$id, $itensInvalidos]) {
     verificarExcecao(InvalidArgumentException::class, function () use ($caso, $id, $itensInvalidos) {
         $caso->executar($id, $itensInvalidos);
