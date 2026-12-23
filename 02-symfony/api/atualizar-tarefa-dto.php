@@ -98,13 +98,11 @@ final class DadosAtualizacaoTarefa
 
     public function aplicar(TarefaPainel $tarefa): TarefaPainel
     {
-        if ($this->titulo !== null) {
-            $tarefa = $tarefa->comTitulo($this->titulo);
-        }
-        if ($this->prioridade !== null) {
-            $tarefa = $tarefa->comPrioridade($this->prioridade);
-        }
-
-        return $tarefa;
+        return new TarefaPainel(
+            $tarefa->id(),
+            $this->titulo ?? $tarefa->titulo(),
+            $this->prioridade ?? $tarefa->prioridade(),
+            $tarefa->concluida()
+        );
     }
 }
