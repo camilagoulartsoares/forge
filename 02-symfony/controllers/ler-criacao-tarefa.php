@@ -40,9 +40,21 @@ final class TipoConteudoNaoSuportado extends \RuntimeException {}
 
 function lerObjetoJson(string $corpo, string $tipo): \stdClass
 {
+    $parametros = explode(';', $tipo);
     if (preg_match('/[\x00-\x08\x0A-\x1F\x7F]/', $tipo)
-        || strtolower(trim(explode(';', $tipo, 2)[0])) !== 'application/json') {
+        || strtolower(trim(array_shift($parametros))) !== 'application/json') {
         throw new TipoConteudoNaoSuportado('Esperado application/json.');
+    }
+    $charsetInformado = false;
+    foreach ($parametros as $parametro) {
+        $separador = strpos($parametro, '=');
+        $nome = strtolower(trim($separador === false ? $parametro : substr($parametro, 0, $separador)));
+        if ($nome !== 'charset') continue;
+        if ($charsetInformado || !preg_match('/\Acharset\s*=\s*(?:"(?<quoted>[^"]*)"|(?<plain>[^"\s]+))\z/i', trim($parametro), $partes)
+            || strtolower($partes['quoted'] ?? $partes['plain'] ?? '') !== 'utf-8') {
+            throw new TipoConteudoNaoSuportado('Esperado application/json com charset UTF-8.');
+        }
+        $charsetInformado = true;
     }
     if (strlen($corpo) > 16384) throw new CorpoMuitoGrande('Corpo excede 16 KiB.');
     try {

@@ -13,6 +13,12 @@ foreach (['{}', '{"titulo":null}', '{"titulo":[]}', '{"titulo":" "}'] as $json) 
     verificarExcecao(Forge\Http\EntradaInvalida::class, function () use ($json) { Forge\Http\lerCriacaoTarefa($json); });
 }
 verificarExcecao(Forge\Http\TipoConteudoNaoSuportado::class, function () { Forge\Http\lerCriacaoTarefa('{}', 'text/plain'); });
+foreach (['application/json; charset=iso-8859-1', 'application/json; charset=""',
+    'application/json; charset=utf-8; charset=utf-8', 'application/json; charset'] as $tipoInvalido) {
+    verificarExcecao(Forge\Http\TipoConteudoNaoSuportado::class, function () use ($tipoInvalido) {
+        Forge\Http\lerCriacaoTarefa('{"titulo":"Valida"}', $tipoInvalido);
+    });
+}
 echo "OK: entrada HTTP de criacao\n";
 
 foreach (['{"titulo":"A","titulo":"B"}', '{"titulo":"A","ti\u0074ulo":"B"}',
